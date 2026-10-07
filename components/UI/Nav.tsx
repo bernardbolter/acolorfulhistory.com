@@ -39,7 +39,7 @@ const NAV_GROUPS: NavGroup[] = [
     labelKey: 'more',
     links: [
       { href: '/experience', labelKey: 'experience' },
-      { href: '/neighborhood', labelKey: 'neighborhoodCommissions' },
+      { href: '/commissions', labelKey: 'neighborhoodCommissions' },
       { href: '/store', labelKey: 'artPrints' },
       { href: '/about', labelKey: 'about' },
     ],

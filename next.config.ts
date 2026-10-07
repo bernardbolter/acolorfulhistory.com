@@ -15,6 +15,25 @@ const nextConfig = {
       },
     ],
   },
+  /**
+   * Phase 4a — permanent rename. next.config redirects (not a locale page +
+   * next-intl redirect) so /en, /de and the unprefixed path all get HTTP 308
+   * before the catch-all artwork slug route can claim `neighborhood`.
+   */
+  async redirects() {
+    return [
+      {
+        source: '/:locale(en|de)/neighborhood',
+        destination: '/:locale/commissions',
+        permanent: true,
+      },
+      {
+        source: '/neighborhood',
+        destination: '/commissions',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default withNextIntl(nextConfig)

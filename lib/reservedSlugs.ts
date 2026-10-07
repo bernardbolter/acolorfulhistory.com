@@ -6,6 +6,7 @@ export const RESERVED_SLUGS = new Set([
   'map',
   'experience',
   'neighborhood',
+  'commissions',
   'about',
   'store',
   'fieldnotes',

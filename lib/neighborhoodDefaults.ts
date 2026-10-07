@@ -3,7 +3,8 @@ import type { NeighborhoodPage } from '@/types/neighborhoodPage'
 /**
  * Static fallback until Payload global `neighborhood-page` is seeded.
  * Copy direction from docs/SFpainting/ach-neighborhood-commissions-page-brief.md
- * (naming locked Aug 25 2026: nav "Neighborhood Commissions", URL /neighborhood).
+ * (naming locked Aug 25 2026: nav "Neighborhood Commissions"; URL is /commissions
+ * as of Phase 4a — Payload global slug remains `neighborhood-page`).
  */
 export function getNeighborhoodPageDefaults(
   locale: 'en' | 'de' = 'en'
