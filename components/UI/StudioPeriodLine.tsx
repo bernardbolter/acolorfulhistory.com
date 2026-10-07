@@ -1,6 +1,7 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import {
   deriveStudioPeriodDisplay,
+  formatStudioPeriodDates,
   getStudioPeriod,
   type StudioPeriod,
 } from '@/lib/studioPeriods'
@@ -14,6 +15,7 @@ export default async function StudioPeriodLine({
   period = getStudioPeriod(),
 }: StudioPeriodLineProps) {
   const t = await getTranslations()
+  const locale = await getLocale()
   const { displayState, slotsOpen, period: resolved } =
     deriveStudioPeriodDisplay(period)
 
@@ -23,23 +25,29 @@ export default async function StudioPeriodLine({
     case 'none-scheduled':
       text = t('studioPeriodNone')
       break
-    case 'full':
-      text = t('studioPeriodFull', { dates: resolved!.dates })
+    case 'full': {
+      const dates = formatStudioPeriodDates(resolved!.dates, locale)
+      text = t('studioPeriodFull', { dates })
       break
-    case 'one-left':
+    }
+    case 'one-left': {
+      const dates = formatStudioPeriodDates(resolved!.dates, locale)
       text = t('studioPeriodOneLeft', {
-        dates: resolved!.dates,
+        dates,
         slotCount: resolved!.slotCount,
       })
       break
+    }
     case 'open':
-    default:
+    default: {
+      const dates = formatStudioPeriodDates(resolved!.dates, locale)
       text = t('studioPeriodOpen', {
-        dates: resolved!.dates,
+        dates,
         slotsOpen,
         slotCount: resolved!.slotCount,
       })
       break
+    }
   }
 
   return <p className="text-body text-text-dark">{text}</p>

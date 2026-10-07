@@ -8,20 +8,28 @@
 
 export type StudioPeriodStatus = 'open' | 'full' | 'none-scheduled'
 
-export type StudioPeriodTier = {
+export type StudioPeriodTiers = {
   /** 80 cm / 30 in square — USD, trip-ladder large. */
   large: number
   /** 50 cm / 20 in square — USD. Small-tier ladder beyond trip 1 is unspecified. */
   small: number
 }
 
+/** Calendar window — format for display with Intl, never hand-typed month names. */
+export type StudioPeriodWindow = {
+  year: number
+  /** 1–12 */
+  month: number
+  /** Optional end month in the same year (inclusive range). */
+  endMonth?: number
+}
+
 export type StudioPeriod = {
-  /** Human-readable window, e.g. "March 2027". */
-  dates: string
+  dates: StudioPeriodWindow
   city: string
   slotCount: number
   slotsTaken: number
-  currentPriceByTier: StudioPeriodTier
+  currentPriceByTier: StudioPeriodTiers
   status: StudioPeriodStatus
   /** Rung of the published trip ladder (trip 1 = $800 large). */
   tripNumber: number
@@ -41,12 +49,12 @@ export type StudioPeriodDisplay = {
 
 /**
  * Next scheduled period. Edit these fields when the trip changes.
- * Set `NEXT_STUDIO_PERIOD` to `null` (or status `'none-scheduled'`) when most
- * newsletter issues have no open slots — the line must render that honestly.
+ * status `'none-scheduled'` keeps the other fields but the line renders the
+ * calm none-scheduled sentence (most newsletter issues have no open slots).
  */
 const NEXT_STUDIO_PERIOD: StudioPeriod | null = {
   city: 'San Francisco',
-  dates: 'March 2027',
+  dates: { year: 2027, month: 3 },
   slotCount: 6,
   slotsTaken: 0,
   tripNumber: 1,
@@ -85,4 +93,39 @@ export function deriveStudioPeriodDisplay(
   }
 
   return { period, slotsOpen, displayState: 'open' }
+}
+
+/**
+ * Locale-aware date label via Intl.DateTimeFormat (no hand-typed month names).
+ * Examples: en → "March 2027", de → "März 2027"; with endMonth → "March–May 2027".
+ */
+export function formatStudioPeriodDates(
+  window: StudioPeriodWindow,
+  locale: string
+): string {
+  const start = new Date(Date.UTC(window.year, window.month - 1, 1))
+  const hasRange =
+    typeof window.endMonth === 'number' &&
+    window.endMonth !== window.month &&
+    window.endMonth >= 1 &&
+    window.endMonth <= 12
+
+  if (!hasRange) {
+    return new Intl.DateTimeFormat(locale, {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(start)
+  }
+
+  const end = new Date(Date.UTC(window.year, window.endMonth! - 1, 1))
+  const monthFmt = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    timeZone: 'UTC',
+  })
+  const yearFmt = new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+  return `${monthFmt.format(start)}–${monthFmt.format(end)} ${yearFmt.format(start)}`
 }
