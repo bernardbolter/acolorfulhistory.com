@@ -60,6 +60,8 @@ export function parseHomepageFilters(
     availability:
       availability === 'available' ||
       availability === 'sold' ||
+      availability === 'not-for-sale' ||
+      availability === 'on-loan' ||
       availability === 'prints-only'
         ? availability
         : undefined,

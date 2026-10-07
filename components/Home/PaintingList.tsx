@@ -1,18 +1,33 @@
 import { getTranslations } from 'next-intl/server'
 import HeroListItem from '@/components/Home/HeroListItem'
+import HomeListControls from '@/components/Home/HomeListControls'
 import ListCard from '@/components/Home/ListCard'
+import type {
+  HomepageFacets,
+  HomepageFilters,
+} from '@/lib/homepageArtworks'
 import type { Artwork } from '@/types/artwork'
 
 interface PaintingListProps {
   artworks: Artwork[]
   heroArtwork?: Artwork | null
   showHero?: boolean
+  /**
+   * Phase 3: filter bar on `/paintings` only. Homepage (`/`) leaves this false
+   * so behaviour stays list-only with no controls.
+   */
+  showControls?: boolean
+  facets?: HomepageFacets
+  filters?: HomepageFilters
 }
 
 export default async function PaintingList({
   artworks,
   heroArtwork,
   showHero = false,
+  showControls = false,
+  facets,
+  filters,
 }: PaintingListProps) {
   const t = await getTranslations()
 
@@ -24,6 +39,9 @@ export default async function PaintingList({
   if (listArtworks.length === 0 && !showHero) {
     return (
       <main className="painting-list-page zone-field">
+        {showControls && facets && filters ? (
+          <HomeListControls facets={facets} filters={filters} />
+        ) : null}
         <p className="text-body text-text-muted">{t('noMatchingArtworks')}</p>
       </main>
     )
@@ -31,7 +49,9 @@ export default async function PaintingList({
 
   return (
     <main className="painting-list-page zone-field">
-      {/* HomeListControls hidden for now — will become a fixed-position component later. */}
+      {showControls && facets && filters ? (
+        <HomeListControls facets={facets} filters={filters} />
+      ) : null}
 
       <div className="painting-list-column">
         {showHero && heroArtwork && (
