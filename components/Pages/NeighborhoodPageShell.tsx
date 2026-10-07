@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 import TitleOrnament from '@/components/UI/TitleOrnament'
+import StudioPeriodLine from '@/components/UI/StudioPeriodLine'
 import NeighborhoodInquiryForm from '@/components/Neighborhood/InquiryForm'
 import type { NeighborhoodPage } from '@/types/neighborhoodPage'
 
@@ -40,6 +41,9 @@ export default async function NeighborhoodPageShell({
           html={page.introduction}
           className="mt-8 max-w-2xl text-body text-text-dark"
         />
+        <div className="mt-8 max-w-2xl">
+          <StudioPeriodLine />
+        </div>
       </header>
 
       <section className="neighborhood-pitch mt-14 max-w-2xl">
