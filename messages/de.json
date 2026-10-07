@@ -68,5 +68,9 @@
   "neighborhoodFormMessage": "Sonstiges",
   "neighborhoodFormSubmit": "Gespräch beginnen",
   "neighborhoodFormMailtoHint": "Öffnet Ihr E-Mail-Programm mit einem Entwurf — es wird nichts berechnet, bevor eine Commission vereinbart ist.",
-  "neighborhoodFormNoEmailHint": "Kopiert einen Entwurf in die Zwischenablage, bis in Payload oder über NEIGHBORHOOD_INQUIRY_EMAIL eine Anfrage-Adresse hinterlegt ist."
+  "neighborhoodFormNoEmailHint": "Kopiert einen Entwurf in die Zwischenablage, bis in Payload oder über NEIGHBORHOOD_INQUIRY_EMAIL eine Anfrage-Adresse hinterlegt ist.",
+  "studioPeriodOpen": "Nächste Studiozeit: {dates} · {slotsOpen} von {slotCount} Plätzen frei",
+  "studioPeriodOneLeft": "Nächste Studiozeit: {dates} · 1 von {slotCount} Plätzen frei",
+  "studioPeriodFull": "Nächste Studiozeit: {dates} · alle Plätze vergeben",
+  "studioPeriodNone": "Derzeit ist keine Studiozeit offen — der Newsletter nennt die nächsten Termine, sobald sie feststehen."
 }

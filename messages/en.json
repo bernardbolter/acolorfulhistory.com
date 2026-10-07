@@ -68,5 +68,9 @@
   "neighborhoodFormMessage": "Anything else",
   "neighborhoodFormSubmit": "Start a conversation",
   "neighborhoodFormMailtoHint": "Opens your email client with a drafted brief — nothing is charged until a commission is agreed.",
-  "neighborhoodFormNoEmailHint": "Submits a drafted brief to your clipboard until an inquiry email is configured in Payload or NEIGHBORHOOD_INQUIRY_EMAIL."
+  "neighborhoodFormNoEmailHint": "Submits a drafted brief to your clipboard until an inquiry email is configured in Payload or NEIGHBORHOOD_INQUIRY_EMAIL.",
+  "studioPeriodOpen": "Next studio period: {dates} · {slotsOpen} of {slotCount} slots open",
+  "studioPeriodOneLeft": "Next studio period: {dates} · 1 of {slotCount} slots open",
+  "studioPeriodFull": "Next studio period: {dates} · all slots taken",
+  "studioPeriodNone": "No studio period is open right now — the newsletter carries the next dates when they are set."
 }
