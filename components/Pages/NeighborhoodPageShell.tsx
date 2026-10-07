@@ -1,188 +1,343 @@
 import { Link } from '@/i18n/routing'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import TitleOrnament from '@/components/UI/TitleOrnament'
 import StudioPeriodLine from '@/components/UI/StudioPeriodLine'
 import NeighborhoodInquiryForm from '@/components/Neighborhood/InquiryForm'
-import type { NeighborhoodPage } from '@/types/neighborhoodPage'
+import {
+  ARCHIVE_PROOF_URL,
+  ARTSPAN_PROOF_URL,
+  COLOR_THEORY_URL,
+  COMMISSION_LADDER_LARGE,
+  COMMISSION_MEDIUM,
+  COMMISSION_SIZES,
+  formatUsd,
+} from '@/lib/commissions'
+import {
+  deriveStudioPeriodDisplay,
+  formatStudioPeriodDates,
+  getStudioPeriod,
+} from '@/lib/studioPeriods'
 
-interface NeighborhoodPageShellProps {
-  page: NeighborhoodPage
+export type NeighborhoodPageShellProps = {
+  inquiryEmail?: string
+  /** Sanitized attribution from ?source= */
+  source: string
 }
 
-function HtmlBlock({ html, className }: { html: string; className?: string }) {
-  const looksLikeHtml = /<\/?[a-z][\s\S]*>/i.test(html)
-  if (looksLikeHtml) {
-    return (
-      <div
-        className={className}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
-    )
-  }
-  return <p className={className}>{html}</p>
+function FaultDivider() {
+  return (
+    <div className="fault-line mb-8 max-w-md" aria-hidden>
+      <span className="fault-line-heavy" />
+      <span className="fault-line-light" />
+    </div>
+  )
 }
 
 export default async function NeighborhoodPageShell({
-  page,
+  inquiryEmail,
+  source,
 }: NeighborhoodPageShellProps) {
   const t = await getTranslations()
+  const locale = await getLocale()
+  const period = getStudioPeriod()
+  const display = deriveStudioPeriodDisplay(period)
+  const tripNumber = period?.tripNumber ?? 1
+
+  let studioPeriodLabel: string
+  switch (display.displayState) {
+    case 'none-scheduled':
+      studioPeriodLabel = t('studioPeriodNone')
+      break
+    case 'full':
+      studioPeriodLabel = t('studioPeriodFull', {
+        dates: formatStudioPeriodDates(period!.dates, locale),
+      })
+      break
+    case 'one-left':
+      studioPeriodLabel = t('studioPeriodOneLeft', {
+        dates: formatStudioPeriodDates(period!.dates, locale),
+        slotCount: period!.slotCount,
+      })
+      break
+    default:
+      studioPeriodLabel = t('studioPeriodOpen', {
+        dates: formatStudioPeriodDates(period!.dates, locale),
+        slotsOpen: display.slotsOpen,
+        slotCount: period!.slotCount,
+      })
+  }
 
   return (
     <main className="neighborhood-page min-h-screen bg-surface-page px-6 pt-28 pb-24 l:px-12">
       <header className="neighborhood-hero max-w-3xl">
         <TitleOrnament className="mb-4" />
-        {page.kicker && (
-          <p className="label-small-caps mb-3 text-text-muted">{page.kicker}</p>
-        )}
         <h1 className="font-display text-artwork-title text-text-primary">
-          {page.title}
+          {t('commissionsHeroTitle')}
         </h1>
-        <HtmlBlock
-          html={page.introduction}
-          className="mt-8 max-w-2xl text-body text-text-dark"
-        />
+        <p className="mt-6 max-w-2xl text-body text-text-dark">
+          {t('commissionsHeroLead')}
+        </p>
         <div className="mt-8 max-w-2xl">
           <StudioPeriodLine />
         </div>
       </header>
 
-      <section className="neighborhood-pitch mt-14 max-w-2xl">
-        <div className="fault-line mb-8 max-w-md" aria-hidden>
-          <span className="fault-line-heavy" />
-          <span className="fault-line-light" />
-        </div>
-        <HtmlBlock
-          html={page.pitch}
-          className="text-body text-text-dark"
-        />
-        <HtmlBlock
-          html={page.credibility}
-          className="mt-6 text-body text-text-muted"
-        />
-      </section>
-
-      <section className="neighborhood-tiers mt-20" aria-labelledby="tiers-heading">
-        <p className="label-small-caps mb-2 text-text-muted">
-          {t('neighborhoodHowItWorks')}
+      <section className="mt-16 max-w-3xl" aria-labelledby="how-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsHowEyebrow')}
         </p>
         <h2
-          id="tiers-heading"
-          className="font-display text-display-sm text-text-primary"
+          id="how-heading"
+          className="mt-2 font-display text-display-sm text-text-primary"
         >
-          {t('neighborhoodThreeTiers')}
+          {t('commissionsHowTitle')}
         </h2>
-
-        <ol className="mt-10 space-y-16">
-          {page.tiers.map((tier, index) => (
-            <li key={tier.id} id={`tier-${tier.id}`} className="max-w-3xl">
-              <p className="label-small-caps text-text-muted">
-                {t('neighborhoodTierLabel', { n: index + 1 })}
-              </p>
-              <h3 className="mt-2 font-display text-display-sm text-text-primary">
-                {tier.title}
-              </h3>
-              <HtmlBlock
-                html={tier.body}
-                className="mt-4 max-w-2xl text-body text-text-dark"
-              />
-
-              {tier.images.length > 0 && (
-                <ul className="neighborhood-source-grid mt-8">
-                  {tier.images.map((image) => (
-                    <li key={image.id} className="neighborhood-source-card">
-                      {image.imageUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={image.imageUrl}
-                          alt={image.title}
-                          className="neighborhood-source-image"
-                        />
-                      ) : (
-                        <div
-                          className="neighborhood-source-placeholder"
-                          aria-hidden
-                        />
-                      )}
-                      <div className="mt-3">
-                        <p className="text-artwork-meta font-medium text-text-primary">
-                          {image.title}
-                        </p>
-                        {(image.neighborhood || image.yearLabel) && (
-                          <p className="text-artwork-meta text-text-muted">
-                            {[image.neighborhood, image.yearLabel]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </p>
-                        )}
-                        {image.caption && (
-                          <p className="mt-2 text-artwork-meta text-text-dark">
-                            {image.caption}
-                          </p>
-                        )}
-                        {image.proofUrl && (
-                          <a
-                            href={image.proofUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="home-cta mt-2 inline-block text-artwork-meta"
-                          >
-                            → {image.proofLabel || t('neighborhoodProofLink')}
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {tier.id === 'browse' && tier.images.length === 0 && (
-                <p className="mt-6 text-artwork-meta text-text-muted">
-                  {t('neighborhoodBrowseEmpty')}
-                </p>
-              )}
-            </li>
-          ))}
+        <ol className="mt-8 max-w-2xl space-y-6 text-body text-text-dark">
+          <li>
+            <span className="label-small-caps text-text-muted">
+              {t('commissionsStepLabel', { n: 1 })}
+            </span>
+            <p className="mt-2">{t('commissionsStep1')}</p>
+          </li>
+          <li>
+            <span className="label-small-caps text-text-muted">
+              {t('commissionsStepLabel', { n: 2 })}
+            </span>
+            <p className="mt-2">{t('commissionsStep2')}</p>
+          </li>
+          <li>
+            <span className="label-small-caps text-text-muted">
+              {t('commissionsStepLabel', { n: 3 })}
+            </span>
+            <p className="mt-2">{t('commissionsStep3')}</p>
+          </li>
         </ol>
       </section>
 
-      <section
-        className="neighborhood-pricing mt-20 max-w-2xl"
-        aria-labelledby="pricing-heading"
-      >
-        <div className="fault-line mb-8 max-w-md" aria-hidden>
-          <span className="fault-line-heavy" />
-          <span className="fault-line-light" />
-        </div>
-        <p className="label-small-caps text-text-muted">{t('neighborhoodPricing')}</p>
+      <section className="mt-16 max-w-3xl" aria-labelledby="sizes-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsSizesEyebrow')}
+        </p>
         <h2
-          id="pricing-heading"
+          id="sizes-heading"
           className="mt-2 font-display text-display-sm text-text-primary"
         >
-          {page.pricing.headline}
+          {t('commissionsSizesTitle')}
         </h2>
-        <HtmlBlock
-          html={page.pricing.body}
-          className="mt-4 text-body text-text-dark"
-        />
-        <dl className="neighborhood-price-row mt-8">
-          <div>
-            <dt className="label-small-caps text-text-muted">{t('neighborhoodSize')}</dt>
-            <dd className="mt-1 text-body text-text-primary">{page.pricing.sizeLabel}</dd>
-          </div>
-          <div>
-            <dt className="label-small-caps text-text-muted">{t('neighborhoodPrice')}</dt>
-            <dd className="mt-1 font-display text-display-sm text-text-primary">
-              {page.pricing.priceLabel}
-            </dd>
-          </div>
-          <div>
-            <dt className="label-small-caps text-text-muted">{t('neighborhoodBatch')}</dt>
-            <dd className="mt-1 text-body text-text-primary">{page.pricing.batchLabel}</dd>
-          </div>
-        </dl>
-        {page.pricing.note && (
-          <p className="mt-6 text-artwork-meta text-text-muted">{page.pricing.note}</p>
-        )}
+        <p className="mt-4 max-w-2xl text-body text-text-dark">
+          {t('commissionsSizesIntro', { medium: COMMISSION_MEDIUM })}
+        </p>
+        <ul className="mt-8 grid max-w-3xl gap-10 l:grid-cols-2">
+          {COMMISSION_SIZES.map((size) => (
+            <li key={size.id}>
+              <p className="text-body font-medium text-text-primary">
+                {t('commissionsSizeLabel', {
+                  cm: size.cm,
+                  inches: size.inches,
+                })}
+              </p>
+              <p className="mt-2 text-body text-text-dark">
+                {formatUsd(size.priceUsd, {
+                  approximate: size.priceIsApproximate,
+                })}
+                <span className="text-text-muted">
+                  {' '}
+                  {t('commissionsUsdNote')}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="ladder-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsLadderEyebrow')}
+        </p>
+        <h2
+          id="ladder-heading"
+          className="mt-2 font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsLadderTitle')}
+        </h2>
+        <p className="mt-4 max-w-2xl text-body text-text-dark">
+          {t('commissionsLadderIntro')}
+        </p>
+        <ol className="mt-8 max-w-2xl space-y-3 text-body text-text-dark">
+          {COMMISSION_LADDER_LARGE.map((rung) => {
+            const isCurrent =
+              rung.andAfter
+                ? tripNumber >= rung.tripNumber
+                : tripNumber === rung.tripNumber
+            return (
+              <li
+                key={rung.tripNumber}
+                className={
+                  isCurrent ? 'font-medium text-text-primary' : undefined
+                }
+              >
+                {rung.andAfter
+                  ? t('commissionsLadderRungAfter', {
+                      trip: rung.tripNumber,
+                      price: formatUsd(rung.priceUsd),
+                    })
+                  : t('commissionsLadderRung', {
+                      trip: rung.tripNumber,
+                      price: formatUsd(rung.priceUsd),
+                    })}
+                {isCurrent ? (
+                  <span className="text-text-muted">
+                    {' '}
+                    {t('commissionsLadderCurrent')}
+                  </span>
+                ) : null}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="modes-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsModesEyebrow')}
+        </p>
+        <h2
+          id="modes-heading"
+          className="mt-2 font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsModesTitle')}
+        </h2>
+        <ul className="mt-8 grid max-w-3xl gap-10 l:grid-cols-2">
+          <li>
+            <p className="text-body font-medium text-text-primary">
+              {t('commissionsModeYoursTitle')}
+            </p>
+            <p className="mt-2 max-w-2xl text-body text-text-dark">
+              {t('commissionsModeYoursBody')}
+            </p>
+          </li>
+          <li>
+            <p className="text-body font-medium text-text-primary">
+              {t('commissionsModeFoundTitle')}
+            </p>
+            <p className="mt-2 max-w-2xl text-body text-text-dark">
+              {t('commissionsModeFoundBody')}
+            </p>
+          </li>
+          <li className="l:col-span-2">
+            <p className="text-body font-medium text-text-primary">
+              {t('commissionsModeTakenTitle')}
+            </p>
+            <p className="mt-2 max-w-2xl text-body text-text-dark">
+              {t('commissionsModeTakenBody')}
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="sky-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsSkyEyebrow')}
+        </p>
+        <h2
+          id="sky-heading"
+          className="mt-2 font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsSkyTitle')}
+        </h2>
+        <div className="mt-4 max-w-2xl space-y-4 text-body text-text-dark">
+          <p>{t('commissionsSkyBody1')}</p>
+          <p>
+            {t.rich('commissionsSkyBody2', {
+              roomLink: (chunks) => (
+                <a
+                  href={COLOR_THEORY_URL}
+                  className="home-cta inline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <p>{t('commissionsSkyBody3')}</p>
+        </div>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="place-heading">
+        <FaultDivider />
+        <h2
+          id="place-heading"
+          className="font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsPlacementTitle')}
+        </h2>
+        <p className="mt-4 max-w-2xl text-body text-text-dark">
+          {t('commissionsPlacementBody')}
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="work-heading">
+        <FaultDivider />
+        <h2
+          id="work-heading"
+          className="font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsWorkTitle')}
+        </h2>
+        <p className="mt-4 max-w-2xl text-body text-text-dark">
+          {t('commissionsWorkBody')}
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="proof-heading">
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsProofEyebrow')}
+        </p>
+        <h2
+          id="proof-heading"
+          className="mt-2 font-display text-display-sm text-text-primary"
+        >
+          {t('commissionsProofTitle')}
+        </h2>
+        <ul className="mt-8 max-w-2xl space-y-4 text-body text-text-dark">
+          <li>
+            {t.rich('commissionsProofArtspan', {
+              link: (chunks) => (
+                <a
+                  href={ARTSPAN_PROOF_URL}
+                  className="home-cta inline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </li>
+          <li>{t('commissionsProofDesigner')}</li>
+          <li>
+            {t.rich('commissionsProofArchive', {
+              link: (chunks) => (
+                <a
+                  href={ARCHIVE_PROOF_URL}
+                  className="home-cta inline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </li>
+        </ul>
       </section>
 
       <section
@@ -190,33 +345,42 @@ export default async function NeighborhoodPageShell({
         aria-labelledby="inquiry-heading"
         id="inquire"
       >
-        <p className="label-small-caps text-text-muted">{t('neighborhoodInquire')}</p>
+        <FaultDivider />
+        <p className="label-small-caps text-text-muted">
+          {t('commissionsInquireEyebrow')}
+        </p>
         <h2
           id="inquiry-heading"
           className="mt-2 font-display text-display-sm text-text-primary"
         >
-          {page.ctaLabel}
+          {t('commissionsInquireTitle')}
         </h2>
         <p className="mt-4 text-body text-text-dark">
-          {t('neighborhoodInquireIntro')}
+          {t('commissionsInquireIntro')}
         </p>
         <div className="mt-8">
           <NeighborhoodInquiryForm
-            inquiryEmail={page.inquiryEmail}
-            ctaLabel={page.ctaLabel}
+            inquiryEmail={inquiryEmail}
+            ctaLabel={t('commissionsFormSubmit')}
+            source={source}
+            studioPeriodLabel={studioPeriodLabel}
             labels={{
-              name: t('neighborhoodFormName'),
-              email: t('neighborhoodFormEmail'),
-              neighborhood: t('neighborhoodFormNeighborhood'),
-              tier: t('neighborhoodFormTier'),
-              tierBrowse: t('neighborhoodFormTierBrowse'),
-              tierRevisited: t('neighborhoodFormTierRevisited'),
-              tierResearch: t('neighborhoodFormTierResearch'),
-              roomNotes: t('neighborhoodFormRoomNotes'),
-              message: t('neighborhoodFormMessage'),
-              submit: t('neighborhoodFormSubmit'),
-              mailtoHint: t('neighborhoodFormMailtoHint'),
-              noEmailHint: t('neighborhoodFormNoEmailHint'),
+              name: t('commissionsFormName'),
+              email: t('commissionsFormEmail'),
+              place: t('commissionsFormPlace'),
+              mode: t('commissionsFormMode'),
+              modeYours: t('commissionsFormModeYours'),
+              modeFound: t('commissionsFormModeFound'),
+              modeTaken: t('commissionsFormModeTaken'),
+              size: t('commissionsFormSize'),
+              sizeLarge: t('commissionsFormSizeLarge'),
+              sizeSmall: t('commissionsFormSizeSmall'),
+              sizeUnsure: t('commissionsFormSizeUnsure'),
+              note: t('commissionsFormNote'),
+              submit: t('commissionsFormSubmit'),
+              mailtoHint: t('commissionsFormMailtoHint'),
+              noEmailHint: t('commissionsFormNoEmailHint'),
+              clipboardCopied: t('commissionsFormClipboardCopied'),
             }}
           />
         </div>
