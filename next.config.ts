@@ -32,6 +32,16 @@ const nextConfig = {
         destination: '/commissions',
         permanent: true,
       },
+      {
+        source: '/:locale(en|de)/series',
+        destination: '/:locale/paintings',
+        permanent: true,
+      },
+      {
+        source: '/series',
+        destination: '/paintings',
+        permanent: true,
+      },
     ]
   },
 }

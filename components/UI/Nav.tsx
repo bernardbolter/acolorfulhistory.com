@@ -25,7 +25,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     labelKey: 'browse',
     links: [
-      { href: '/', labelKey: 'list' },
+      { href: '/paintings', labelKey: 'list' },
       { href: '/map', labelKey: 'map' },
     ],
   },

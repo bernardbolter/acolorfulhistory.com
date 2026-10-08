@@ -60,6 +60,8 @@ export function parseHomepageFilters(
     availability:
       availability === 'available' ||
       availability === 'sold' ||
+      availability === 'not-for-sale' ||
+      availability === 'on-loan' ||
       availability === 'prints-only'
         ? availability
         : undefined,
@@ -87,6 +89,58 @@ function shuffleArtworks(artworks: Artwork[]): Artwork[] {
   return copy
 }
 
+/** Trim + lowercase key for case-insensitive city matching. Does not alter stored data. */
+export function cityFacetKey(city: string): string {
+  return city.trim().toLowerCase()
+}
+
+function artworkCity(artwork: Artwork): string {
+  return artwork.artworkFields?.city ?? ''
+}
+
+function artworkMatchesCityFilter(artwork: Artwork, cityFilter: string): boolean {
+  const city = artworkCity(artwork)
+  if (!city.trim()) return false
+  return cityFacetKey(city) === cityFacetKey(cityFilter)
+}
+
+/**
+ * Collapse case/whitespace variants of the same city. Display label is the
+ * most frequent spelling (ties: first seen after localeCompare of keys).
+ */
+function collapseCityLabels(rawCities: string[]): string[] {
+  type Bucket = { counts: Map<string, number>; total: number }
+  const byKey = new Map<string, Bucket>()
+
+  for (const raw of rawCities) {
+    const trimmed = raw.trim()
+    if (!trimmed) continue
+    const key = cityFacetKey(trimmed)
+    let bucket = byKey.get(key)
+    if (!bucket) {
+      bucket = { counts: new Map(), total: 0 }
+      byKey.set(key, bucket)
+    }
+    bucket.counts.set(trimmed, (bucket.counts.get(trimmed) ?? 0) + 1)
+    bucket.total += 1
+  }
+
+  const labels: string[] = []
+  for (const bucket of byKey.values()) {
+    let best = ''
+    let bestCount = -1
+    for (const [spelling, count] of bucket.counts) {
+      if (count > bestCount || (count === bestCount && spelling.localeCompare(best) < 0)) {
+        best = spelling
+        bestCount = count
+      }
+    }
+    labels.push(best)
+  }
+
+  return labels.sort((a, b) => a.localeCompare(b))
+}
+
 function buildServerSearchParams(filters: HomepageFilters): Record<string, string> {
   const params: Record<string, string> = {
     ...buildSiteSeriesWhereParams(
@@ -96,9 +150,8 @@ function buildServerSearchParams(filters: HomepageFilters): Record<string, strin
     limit: '500',
   }
 
-  if (filters.city) {
-    params['where[city][equals]'] = filters.city
-  }
+  // City is filtered client-side (case-insensitive). Payload `equals` is
+  // case-sensitive and would miss alternate spellings of the same city.
 
   if (filters.decade) {
     const decadeStart = Number.parseInt(filters.decade, 10)
@@ -148,6 +201,12 @@ export async function getHomepageArtworks(
 
   let artworks = mapListDocs(docs, locale)
 
+  if (filters.city) {
+    artworks = artworks.filter((artwork) =>
+      artworkMatchesCityFilter(artwork, filters.city!)
+    )
+  }
+
   if (filters.availability) {
     artworks = artworks.filter((artwork) =>
       artworkMatchesAvailabilityFilter(artwork, filters.availability!)
@@ -166,13 +225,13 @@ function buildFacetsFromDocs(
   seriesNames: Map<string, string>
 ): HomepageFacets {
   const seriesSlugs = new Set<string>()
-  const cities = new Set<string>()
+  const rawCities: string[] = []
   const decades = new Set<string>()
   const availability = new Set<UnifiedAvailability>()
 
   for (const doc of docs) {
     if (doc.seriesSlug) seriesSlugs.add(doc.seriesSlug)
-    if (doc.city) cities.add(doc.city)
+    if (doc.city) rawCities.push(doc.city)
     const year = doc.yearCreated ?? doc.year
     if (year) {
       decades.add(String(Math.floor(year / 10) * 10))
@@ -189,7 +248,7 @@ function buildFacetsFromDocs(
 
   return {
     series,
-    cities: [...cities].sort((a, b) => a.localeCompare(b)),
+    cities: collapseCityLabels(rawCities),
     decades: [...decades].sort((a, b) => Number(b) - Number(a)),
     availability: [...availability].sort(),
   }
