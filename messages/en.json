@@ -79,6 +79,18 @@
   "paintingsMetaDescription": "Browse the paintings: filter by series, city, decade, and availability.",
   "commissionAskLead": "Want a painting of a place that matters to you?",
   "commissionAskLink": "Commission one.",
+  "homeFunnelCommissionTitle": "Commission a painting",
+  "homeFunnelCommissionBody": "Tell me a place that matters to you. I paint it from a historical photograph.",
+  "homeFunnelCommissionLink": "Start a commission",
+  "homeFunnelPrintsTitle": "The set of five",
+  "homeFunnelPrintsBody": "Five prints of finished paintings, chosen by you.",
+  "homeFunnelPrintsLink": "Choose five prints",
+  "homeFunnelBrowseTitle": "Browse the work",
+  "homeFunnelBrowseBody": "The paintings, by city, decade, and series.",
+  "homeFunnelBrowseLink": "See the paintings",
+  "homeNewsletterLead": "I write when a studio period opens and when new photographs are ready.",
+  "homeNewsletterLink": "Read the newsletter",
+
 
   "commissionsHeroTitle": "Commission a painting",
   "commissionsHeroLead": "A historical photograph of a place that means something to you, painted by hand onto canvas — the photograph transferred into the surface, then completed in painted fields of colour.",
