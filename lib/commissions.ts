@@ -96,11 +96,11 @@ export function formatUsd(
   return options?.approximate ? `~${formatted}` : formatted
 }
 
-/** Allow letters, digits, hyphen, underscore; max 40. Otherwise "direct". */
+/** Allow letters, digits, hyphen, underscore; max 64 (fits artwork-{slug}). Otherwise "direct". */
 export function sanitizeCommissionSource(raw: unknown): string {
   if (typeof raw !== 'string') return 'direct'
   const trimmed = raw.trim()
-  if (trimmed.length === 0 || trimmed.length > 40) return 'direct'
+  if (trimmed.length === 0 || trimmed.length > 64) return 'direct'
   if (!/^[A-Za-z0-9_-]+$/.test(trimmed)) return 'direct'
   return trimmed
 }
