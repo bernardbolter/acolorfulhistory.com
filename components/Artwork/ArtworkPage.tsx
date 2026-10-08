@@ -14,7 +14,7 @@ import ArtworkImage from '@/components/Artwork/ArtworkImage'
 import TitleBlock from '@/components/Artwork/TitleBlock'
 import MiniNav from '@/components/Artwork/MiniNav'
 import InfoTab from '@/components/Artwork/InfoTab'
-import StoryColumns from '@/components/Artwork/StoryColumns'
+import CommissionAsk from '@/components/Artwork/CommissionAsk'
 import HistoricalDatesTimeline from '@/components/Artwork/HistoricalDatesTimeline'
 import RevealSlider from '@/components/Artwork/RevealSlider'
 import ZoomMode from '@/components/Artwork/ZoomMode'
@@ -151,10 +151,13 @@ export default function ArtworkPage({
           source={ach?.source}
         />
 
-        <StoryColumns
-          olderStory={ach?.olderStory}
-          newerStory={ach?.newerStory}
-        />
+        {ach?.shareDescription?.trim() ? (
+          <p className="mt-8 text-body text-text-dark">
+            {ach.shareDescription.trim()}
+          </p>
+        ) : null}
+
+        <CommissionAsk slug={artwork.slug} />
 
         <ARLink slug={artwork.slug} arEnabled={ach?.arEnabled} />
 
