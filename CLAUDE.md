@@ -25,7 +25,7 @@ starting any feature work. Its §12 is a stop list.
 
 ## Build status
 
-Current as of merge `f08d324` on `main` (Phase 0 + 0b). Gates live in
+Current as of merge `550c538` on `main` (Phase 5 homepage bands). Gates live in
 `docs/build-spec.md` §10 (Phase 0b / availability structural fix under §10a-bis).
 
 | Phase | Status |
@@ -33,14 +33,14 @@ Current as of merge `f08d324` on `main` (Phase 0 + 0b). Gates live in
 | Phase 0 — Fix and clear | DONE |
 | Phase 0b — Exhaustive `ARCHIVE_STATUS_MAP` + `forsale` from unified availability | DONE |
 | Phase 1 — Commerce boundary | NOT STARTED |
-| Phase 2 — Studio periods | NOT STARTED |
-| Phase 3 — `/paintings` and the filter bar | NOT STARTED |
-| Phase 4 — `/commissions` | NOT STARTED |
-| Phase 5 — Homepage restructure | NOT STARTED |
+| Phase 2 — Studio periods | DONE |
+| Phase 3 — `/paintings` and the filter bar | DONE |
+| Phase 4 — `/commissions` (4a route + 4b page) | DONE |
+| Phase 5 — Homepage restructure | DONE |
 | Phase 6 — The print packet | NOT STARTED |
 | Phase 7 — The configurator | NOT STARTED |
 | Phase 8 — Map filters | NOT STARTED |
-| Artwork-page thinning (§3.3) | NOT STARTED |
+| Artwork-page thinning (§3.3) | DONE |
 
 ## Commands
 
@@ -52,6 +52,17 @@ npx tsc --noEmit  # typecheck alone, when a full build is too slow
 ```
 
 There is no `typecheck` script and there are no tests.
+
+## Environment variables (site-specific)
+
+Documented in `.env.example`. Two that agents often need:
+
+| Variable | Role | When unset |
+|---|---|---|
+| `NEIGHBORHOOD_INQUIRY_EMAIL` | Inquiry mailto for `/commissions` (also settable on the Payload `neighborhood-page` global). | Form falls back to clipboard copy of the drafted brief. |
+| `NEXT_PUBLIC_NEWSLETTER_URL` | Homepage newsletter band CTA (Substack or similar). | Band does not render. |
+
+Never print or commit values from `.env.local`.
 
 ## Stack
 
@@ -113,16 +124,14 @@ These are not preferences. Breaking one is a bug.
 ## Known-broken — fix, do not preserve
 
 An agentic pass will find these and may assume they are intentional. They are not.
-Verified still true by Audit 4 (`docs/artwork/addendum-build-state-oct2026.md`).
 
 | Where | What |
 |---|---|
 | Lint baseline | **11 errors / 7 warnings** on `main`. New work must not exceed that count. Comparative check only — never report lint as "clean." |
-| `app/[locale]/series/page.tsx` | Redirects to `/`. Spec target is `/paintings` (Phase 3; not yet built). |
-| `/neighborhood` | Still the live commissions URL. No redirect to `/commissions` (Phase 4; route not yet renamed). |
-| `components/Artwork/ArtworkPage.tsx` | Still renders `StoryColumns`; archive link is always shown (ungated). Thinning is §3.3 / not started. |
-| `lib/siteSeries.ts` `SITE_SERIES_SLUGS` | Still admits Mediums of War (`world-war-one`, `world-war-two`, `vietnam-war-in-video-stills`). Build-spec §1 site split is not yet applied. |
 | `lib/vendure.ts` | Sends no `vendure-token` header for the `a-colorful-history` channel. |
+| `lib/siteSeries.ts` `SITE_SERIES_SLUGS` | Still admits Breaking Down Art (3 records) and the three Mediums of War paintings filed under `mediums-of-perception` (`world-war-one`, `world-war-two`, `vietnam-war-in-video-stills`). Build-spec §1 site split is not yet applied. |
+| Artwork page archive link | Always shown (ungated). Spec wants prominence gated on record depth; no rule chosen yet. |
+| `lib/prints.ts` `PRINTS_LIVE` | `false` — homepage “set of five” funnel shows Coming soon until Phase 6 flips it and `/prints` ships. |
 
 ---
 
@@ -210,5 +219,6 @@ contradiction table in `addendum-docs-inventory.md` §3.
   branch, and confirm the counts match. Never report lint as "clean"; report it as
   "no new findings" with the baseline stated.
 - **Ask before resolving anything in Open decisions above.**
-- **Never print or commit values from `.env.local`.** Variables not in
-  `.env.example`: `NEXT_PUBLIC_PAYLOAD_API_URL`, `VENDURE_SHOP_API`.
+- **Never print or commit values from `.env.local`.** See Environment variables
+  above; also used locally: `NEXT_PUBLIC_PAYLOAD_API_URL`, `VENDURE_SHOP_API`
+  (and Payload / Protomaps keys as in `.env.example`).
