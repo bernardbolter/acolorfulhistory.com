@@ -79,6 +79,18 @@
   "paintingsMetaDescription": "Die Gemälde durchsuchen: filtern nach Serie, Stadt, Jahrzehnt und Verfügbarkeit.",
   "commissionAskLead": "Möchten Sie ein Bild von einem Ort, der Ihnen wichtig ist?",
   "commissionAskLink": "Geben Sie eines in Auftrag.",
+  "homeFunnelCommissionTitle": "Ein Bild in Auftrag geben",
+  "homeFunnelCommissionBody": "Nennen Sie mir einen Ort, der Ihnen wichtig ist. Ich male ihn nach einer historischen Fotografie.",
+  "homeFunnelCommissionLink": "Auftrag beginnen",
+  "homeFunnelPrintsTitle": "Das Set aus fünf",
+  "homeFunnelPrintsBody": "Fünf Drucke fertiger Bilder, von Ihnen gewählt.",
+  "homeFunnelPrintsLink": "Fünf Drucke wählen",
+  "homeFunnelBrowseTitle": "Die Arbeiten ansehen",
+  "homeFunnelBrowseBody": "Die Gemälde nach Stadt, Jahrzehnt und Serie.",
+  "homeFunnelBrowseLink": "Zu den Gemälden",
+  "homeNewsletterLead": "Ich schreibe, wenn eine Atelierzeit beginnt und wenn neue Fotografien bereitstehen.",
+  "homeNewsletterLink": "Zum Newsletter",
+
 
   "commissionsHeroTitle": "Ein Bild in Auftrag geben",
   "commissionsHeroLead": "Eine historische Fotografie eines Ortes, der Ihnen etwas bedeutet — von Hand auf Leinwand gemalt: die Fotografie in die Fläche übertragen und in gemalten Farbfeldern vollendet.",
