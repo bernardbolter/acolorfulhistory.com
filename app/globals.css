@@ -300,6 +300,12 @@ body {
   color: var(--text-muted);
 }
 
+.nav-bottom-rule {
+  height: 1px;
+  margin-top: 0.75rem;
+  background: rgba(153, 153, 153, 0.5);
+}
+
 .nav-primary-link {
   display: flex;
   align-items: flex-start;

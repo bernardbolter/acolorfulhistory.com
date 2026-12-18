@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, routing, usePathname } from '@/i18n/routing'
 import { useHistory } from '@/providers/HistoryProvider'
@@ -117,11 +117,6 @@ export default function Nav() {
 
   const linkIsCurrent = (link: NavItem) => current(link.href)
 
-  const quietLinkClass = (href: string) =>
-    `inline-block py-0.5 hover:text-text-dark hover:underline ${
-      current(href) ? 'text-text-dark underline' : 'text-text-secondary'
-    }`
-
   const itemMotionClass = linksExit
     ? 'nav-item-motion opacity-0 translate-x-8 transition-[opacity,transform] duration-[150ms] ease-in-out delay-0'
     : linksEnter
@@ -134,75 +129,15 @@ export default function Nav() {
   const itemStyle = (index: number) =>
     linksEnter ? { transitionDelay: `${itemDelayMs(index)}ms` } : undefined
 
-  const secondary: { key: string; node: ReactNode }[] = [
-    {
-      key: 'map',
-      node: (
-        <Link href="/map" className={quietLinkClass('/map')} onClick={closeMenu}>
-          {t('map')}
-        </Link>
-      ),
-    },
-  ]
-
-  if (NEWSLETTER_URL) {
-    secondary.push({
-      key: 'newsletter',
-      node: (
-        <a
-          href={NEWSLETTER_URL}
-          className="inline-block py-0.5 text-text-secondary hover:text-text-dark hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={closeMenu}
-        >
-          {t('newsletter')}
-        </a>
-      ),
-    })
-  }
-
-  for (const code of routing.locales) {
-    const labelKey = LANGUAGE_LABEL_KEYS[code]
-    const label = labelKey ? t(labelKey) : code
-    const selected = code === locale
-    secondary.push({
-      key: `lang-${code}`,
-      node: selected ? (
-        <span aria-current="true" className="font-medium text-text-dark">
-          {label}
-        </span>
-      ) : (
-        <Link
-          href={pathname}
-          locale={code}
-          className="text-text-secondary hover:text-text-dark"
-          onClick={closeMenu}
-        >
-          {label}
-        </Link>
-      ),
-    })
-  }
-
   const legalLinks = LEGAL_NAV_LINKS.filter(
     (item): item is { labelKey: 'impressum' | 'datenschutz'; href: string } =>
       Boolean(item.href)
   )
 
-  for (const item of legalLinks) {
-    secondary.push({
-      key: item.labelKey,
-      node: (
-        <Link href={item.href} className={quietLinkClass(item.href)} onClick={closeMenu}>
-          {t(item.labelKey)}
-        </Link>
-      ),
-    })
-  }
-
   const primaryStart = 2
-  const secondaryStart = primaryStart + PRIMARY_LINKS.length
+  const newsletterIndex = primaryStart + PRIMARY_LINKS.length
+  const languageIndex = newsletterIndex + (NEWSLETTER_URL ? 1 : 0)
+  const legalIndex = languageIndex + 1
 
   return (
     <section className="w-full">
@@ -350,18 +285,76 @@ export default function Nav() {
               })}
             </ul>
 
-            <div className="nav-quiet-row mt-auto flex flex-wrap items-baseline pt-10 text-[0.8125rem] font-normal leading-snug">
-              {secondary.map((item, index) => {
-                return (
-                  <div
-                    key={item.key}
-                    className={itemMotionClass}
-                    style={itemStyle(secondaryStart + index)}
+            <div className="mt-auto pt-10">
+              {NEWSLETTER_URL ? (
+                <div
+                  className={itemMotionClass}
+                  style={itemStyle(newsletterIndex)}
+                >
+                  <a
+                    href={NEWSLETTER_URL}
+                    className="text-[0.8125rem] text-text-secondary hover:text-text-dark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMenu}
                   >
-                    {item.node}
-                  </div>
-                )
-              })}
+                    {t('newsletter')}
+                  </a>
+                </div>
+              ) : null}
+              <div className="nav-bottom-rule" aria-hidden="true" />
+              <ul
+                className={`nav-language-list mt-3 text-[0.8125rem] font-normal leading-snug ${itemMotionClass}`}
+                style={itemStyle(languageIndex)}
+              >
+                {routing.locales.map((code) => {
+                  const labelKey = LANGUAGE_LABEL_KEYS[code]
+                  const label = labelKey ? t(labelKey) : code
+                  const selected = code === locale
+                  return (
+                    <li key={code}>
+                      {selected ? (
+                        <span aria-current="true" className="text-text-dark">
+                          {label}
+                        </span>
+                      ) : (
+                        <Link
+                          href={pathname}
+                          locale={code}
+                          className="text-text-secondary hover:text-text-dark"
+                          onClick={closeMenu}
+                        >
+                          {label}
+                        </Link>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+              {legalLinks.length > 0 ? (
+                <p
+                  className={`mt-2 text-[0.6875rem] leading-snug ${itemMotionClass}`}
+                  style={itemStyle(legalIndex)}
+                >
+                  {legalLinks.map((item, index) => (
+                    <span key={item.labelKey}>
+                      {index > 0 ? (
+                        <span aria-hidden="true" className="text-text-muted">
+                          {' '}
+                          ·{' '}
+                        </span>
+                      ) : null}
+                      <Link
+                        href={item.href}
+                        className="text-text-secondary hover:text-text-dark"
+                        onClick={closeMenu}
+                      >
+                        {t(item.labelKey)}
+                      </Link>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
