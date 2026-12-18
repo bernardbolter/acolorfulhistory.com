@@ -1,54 +1,45 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { Link, usePathname } from '@/i18n/routing'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Link, routing, usePathname } from '@/i18n/routing'
 import { useHistory } from '@/providers/HistoryProvider'
-import { useTranslations } from 'next-intl'
-import NavPersistentRow from '@/components/UI/NavPersistentRow'
+import { LEGAL_NAV_LINKS } from '@/lib/legalLinks'
+import { PRINTS_LIVE } from '@/lib/prints'
 
 type NavPhase = 'closed' | 'open' | 'closing'
 
 const CLOSE_LINKS_MS = 150
 const PANEL_OPEN_DELAY_MS = 350
 
-type NavLink = {
+const LANGUAGE_LABEL_KEYS: Record<string, string> = {
+  en: 'languageEnglish',
+  de: 'languageDeutsch',
+}
+
+const NEWSLETTER_URL = process.env.NEXT_PUBLIC_NEWSLETTER_URL?.trim() ?? ''
+
+type NavItem = {
   href: string
   labelKey: string
 }
 
-type NavGroup = {
-  labelKey: string
-  links: NavLink[]
-}
-
-const NAV_GROUPS: NavGroup[] = [
-  {
-    labelKey: 'browse',
-    links: [
-      { href: '/paintings', labelKey: 'list' },
-      { href: '/map', labelKey: 'map' },
-    ],
-  },
-  {
-    labelKey: 'series',
-    links: [
-      { href: '/series/mediums-of-perception', labelKey: 'mediumsOfPerception' },
-    ],
-  },
-  {
-    labelKey: 'more',
-    links: [
-      { href: '/experience', labelKey: 'experience' },
-      { href: '/commissions', labelKey: 'neighborhoodCommissions' },
-      { href: '/store', labelKey: 'artPrints' },
-      { href: '/about', labelKey: 'about' },
-    ],
-  },
+const PRIMARY_LINKS: NavItem[] = [
+  { href: '/', labelKey: 'paintings' },
+  { href: '/series/mediums-of-perception', labelKey: 'mediumsOfPerception' },
+  ...(PRINTS_LIVE ? [{ href: '/prints', labelKey: 'smallHistories' }] : []),
+  { href: '/commissions', labelKey: 'commissions' },
+  { href: '/about', labelKey: 'about' },
 ]
+
+function pathOf(href: string) {
+  return href.split('?')[0]
+}
 
 export default function Nav() {
   const [history, setHistory] = useHistory()
   const t = useTranslations()
+  const locale = useLocale()
   const pathname = usePathname()
   const [phase, setPhase] = useState<NavPhase>('closed')
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -92,20 +83,130 @@ export default function Nav() {
     }
   }
 
+  const current = (href: string) => {
+    const path = pathOf(href)
+    if (path === '/') return pathname === '/'
+    return pathname === path || pathname.startsWith(`${path}/`)
+  }
+
   const navLinkClass = (href: string) =>
     `text-nav-link hover:underline ${
-      pathname === href ? 'text-text-primary underline' : 'text-text-dark'
+      current(href) ? 'text-text-primary underline' : 'text-text-dark'
     }`
 
-  const linkMotionClass = linksExit
-    ? 'opacity-0 translate-x-8 transition-[opacity,transform] duration-[150ms] ease-in-out delay-0'
-    : linksEnter
-      ? 'opacity-100 translate-x-0 transition-[opacity,transform] duration-[220ms] ease-in'
-      : 'opacity-0 translate-x-full'
+  const quietLinkClass = (href: string) =>
+    `inline-block py-0.5 hover:text-text-dark hover:underline ${
+      current(href) ? 'text-text-dark underline' : 'text-text-secondary'
+    }`
 
-  /** Stagger by group, then by link. Lands ~400–450ms after open click. */
-  const linkDelayMs = (groupIndex: number, linkIndex: number) =>
-    PANEL_OPEN_DELAY_MS + 60 + groupIndex * 80 + linkIndex * 40
+  const itemMotionClass = linksExit
+    ? 'nav-item-motion opacity-0 translate-x-8 transition-[opacity,transform] duration-[150ms] ease-in-out delay-0'
+    : linksEnter
+      ? 'nav-item-motion opacity-100 translate-x-0 transition-[opacity,transform] duration-[220ms] ease-in'
+      : 'nav-item-motion opacity-0 translate-x-full'
+
+  /** Top-down. Lands after PANEL_OPEN_DELAY_MS, same window as before. */
+  const itemDelayMs = (index: number) => PANEL_OPEN_DELAY_MS + 60 + index * 40
+
+  const itemStyle = (index: number) =>
+    linksEnter ? { transitionDelay: `${itemDelayMs(index)}ms` } : undefined
+
+  const secondary: { key: string; node: ReactNode }[] = [
+    {
+      key: 'available',
+      node: (
+        <Link
+          href="/paintings?availability=available"
+          className={quietLinkClass('/paintings?availability=available')}
+          onClick={closeMenu}
+        >
+          {t('availableNow')}
+        </Link>
+      ),
+    },
+    {
+      key: 'map',
+      node: (
+        <Link href="/map" className={quietLinkClass('/map')} onClick={closeMenu}>
+          {t('map')}
+        </Link>
+      ),
+    },
+  ]
+
+  if (NEWSLETTER_URL) {
+    secondary.push({
+      key: 'newsletter',
+      node: (
+        <a
+          href={NEWSLETTER_URL}
+          className="inline-block py-0.5 text-text-secondary hover:text-text-dark hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={closeMenu}
+        >
+          {t('newsletter')}
+        </a>
+      ),
+    })
+  }
+
+  secondary.push({
+    key: 'language',
+    node: (
+      <ul className="nav-language-list">
+        {routing.locales.map((code) => {
+          const labelKey = LANGUAGE_LABEL_KEYS[code]
+          const label = labelKey ? t(labelKey) : code
+          const selected = code === locale
+          return (
+            <li key={code}>
+              {selected ? (
+                <span aria-current="true" className="font-medium text-text-dark">
+                  {label}
+                </span>
+              ) : (
+                <Link
+                  href={pathname}
+                  locale={code}
+                  className="text-text-secondary hover:text-text-dark"
+                  onClick={closeMenu}
+                >
+                  {label}
+                </Link>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    ),
+  })
+
+  const legalLinks = LEGAL_NAV_LINKS.filter(
+    (item): item is { labelKey: 'impressum' | 'datenschutz'; href: string } =>
+      Boolean(item.href)
+  )
+
+  if (legalLinks.length > 0) {
+    secondary.push({
+      key: 'legal',
+      node: (
+        <p>
+          {legalLinks.map((item, index) => (
+            <span key={item.labelKey}>
+              {index > 0 ? <span aria-hidden="true"> · </span> : null}
+              <Link href={item.href} className={quietLinkClass(item.href)} onClick={closeMenu}>
+                {t(item.labelKey)}
+              </Link>
+            </span>
+          ))}
+        </p>
+      ),
+    })
+  }
+
+  const primaryStart = 2
+  const secondaryStart = primaryStart + PRIMARY_LINKS.length
 
   return (
     <section className="w-full">
@@ -117,8 +218,6 @@ export default function Nav() {
         `}
       >
         <div className="nav-chrome-cluster chrome-surface chrome-surface--from-right">
-          <NavPersistentRow />
-
           <button
             type="button"
             className="nav-menu-toggle relative focus:outline-none"
@@ -155,7 +254,6 @@ export default function Nav() {
         </div>
       </div>
 
-      {/* Backdrop scrim — behind panel, above page */}
       <button
         type="button"
         aria-label="Close menu"
@@ -173,60 +271,85 @@ export default function Nav() {
       <nav
         id="navigation"
         aria-hidden={!panelVisible}
+        inert={panelVisible ? undefined : true}
         className={`
           fixed inset-x-0 top-0 z-nav-menu w-full
           bg-[#FBFAF7]
           ease-in-out transition-transform duration-fast
           ${panelVisible ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none'}
           ${isMenuOpen && phase === 'open' ? 'delay-[350ms]' : 'delay-0'}
-          l:right-0 l:left-auto l:w-nav-panel l:min-h-[470px] l:h-auto
+          flex min-h-screen flex-col
+          l:right-0 l:left-auto l:h-auto l:min-h-[470px] l:w-nav-panel
         `}
       >
         {/*
-          Panel padding 112px 24px 20px (pt-28 px-6 pb-5).
-          Horizontal/bottom match brief-08. Top is 112px so content clears
-          the overlay chrome cluster (open state sits at top-14, outside
-          the panel — 56px would put Browse under the hamburger).
-          Settled: docs/artwork/decision-four-open-calls-pass-2.md §4.
+          The wordmark is the panel heading (it flies in on its own layer).
+          Padding clears that wordmark. The old pt-28 cleared the language
+          row and the browse toggle, which no longer sit in the top bar.
+          decision-four-open-calls-pass-2.md §3–§4 describe that previous chrome.
         */}
-        <div className="px-6 pb-5 pt-28">
-          <div className="flex flex-col items-end gap-[26px] overflow-hidden">
-            {NAV_GROUPS.map((group, groupIndex) => (
-              <div key={group.labelKey} className="w-fit max-w-full text-right">
-                <div
-                  className={`mb-2 ${linkMotionClass}`}
-                  style={
-                    linksEnter
-                      ? { transitionDelay: `${linkDelayMs(groupIndex, 0)}ms` }
-                      : undefined
-                  }
-                >
-                  <div className="mb-2 h-px w-full bg-[#999]/50" aria-hidden />
-                  <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.12em] text-[#999]">
-                    {t(group.labelKey)}
-                  </p>
-                </div>
-                <ul className="flex flex-col gap-2.5">
-                  {group.links.map((link, linkIndex) => {
-                    const style = linksEnter
-                      ? { transitionDelay: `${linkDelayMs(groupIndex, linkIndex)}ms` }
-                      : undefined
+        <div className="nav-panel-body flex flex-1 flex-col">
+          <div className="ml-auto flex w-full max-w-[18.625rem] flex-1 flex-col l:ml-0 l:max-w-none">
+            <div className={`nav-panel-heading ${itemMotionClass}`} style={itemStyle(0)}>
+              <p className="text-logo-tag font-normal text-text-primary opacity-80">
+                {t('logoTagline')}
+              </p>
+            </div>
 
-                    return (
-                      <li key={link.labelKey} className={linkMotionClass} style={style}>
-                        <Link
-                          href={link.href}
-                          className={`inline-block py-1.5 ${navLinkClass(link.href)}`}
-                          onClick={closeMenu}
-                        >
-                          {t(link.labelKey)}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
+            <div className={`nav-panel-heading mt-1 ${itemMotionClass}`} style={itemStyle(1)}>
+              <p className="text-logo-by font-medium text-text-dark/80">
+                {t('by')}{' '}
+                <a
+                  href="https://bernardbolter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    inline-block
+                    text-[0.9375rem] font-bold leading-none tracking-[0.03em]
+                    text-text-dark/80
+                    transition-[letter-spacing,color] duration-300 ease-out
+                    hover:tracking-[0.06em] hover:text-text-dark
+                    focus-visible:outline-none focus-visible:text-text-dark
+                  "
+                >
+                  Bernard Bolter
+                </a>
+              </p>
+            </div>
+
+            <ul className="mt-8 flex flex-col gap-1">
+              {PRIMARY_LINKS.map((link, index) => {
+                return (
+                  <li
+                    key={link.labelKey}
+                    className={itemMotionClass}
+                    style={itemStyle(primaryStart + index)}
+                  >
+                    <Link
+                      href={link.href}
+                      className={`inline-block py-1.5 ${navLinkClass(link.href)}`}
+                      onClick={closeMenu}
+                    >
+                      {t(link.labelKey)}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="mt-auto flex flex-col gap-2 pt-10 text-[0.8125rem] font-normal leading-snug">
+              {secondary.map((item, index) => {
+                return (
+                  <div
+                    key={item.key}
+                    className={itemMotionClass}
+                    style={itemStyle(secondaryStart + index)}
+                  >
+                    {item.node}
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </nav>
