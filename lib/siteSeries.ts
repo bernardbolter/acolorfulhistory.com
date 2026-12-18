@@ -9,7 +9,6 @@
  */
 export const SITE_SERIES_SLUGS = [
   'a-colorful-history',
-  'breaking-down-art',
   'gates-of-perception',
   'mediums-of-perception',
   'mediums-of-war',
