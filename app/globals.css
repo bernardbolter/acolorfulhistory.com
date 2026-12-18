@@ -200,7 +200,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  /* Was 2px. +12px between the wordmark and the List / Map toggle. */
+  gap: 14px;
 }
 
 .logo-chrome-spacer {
@@ -222,6 +223,8 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.1rem;
+  /* Left 1.25rem matches .logo-wordmark-chrome, so the pill's left edge
+     meets the wordmark. Measured at 20px for both. */
   padding: 0.1rem 1rem 0.25rem 1.25rem;
   max-width: max-content;
 }
@@ -250,6 +253,63 @@ body {
   cursor: pointer;
   flex-shrink: 0;
 }
+
+.browse-toggle-slot {
+  opacity: 1;
+  transform: translateY(0);
+  /* Return waits out the wordmark flight (duration-fast, 500ms). */
+  transition: opacity 150ms ease 500ms, transform 150ms ease 500ms;
+}
+
+.browse-toggle-slot--out {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition-delay: 0s;
+}
+
+.nav-panel-body {
+  /* top-5 + wordmark padding + 25px svg, then a small gap.
+     Left inset matches the flown wordmark, which sits ~2px inside the panel. */
+  padding: 3.85rem 1.25rem 1.25rem 0.25rem;
+}
+
+.nav-panel-heading {
+  /* Clears the open hamburger, which drops to top-14 on the right. */
+  padding-right: 3.25rem;
+}
+
+.nav-language-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-language-list li + li::before {
+  content: '·';
+  margin: 0 0.4rem;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-wordmark-shift {
+    transition: none !important;
+  }
+
+  .browse-toggle-slot,
+  .browse-toggle-slot--out {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .nav-item-motion {
+    transform: none !important;
+  }
+}
+
 
 /* Map + collection explorer layout */
 .artworks-container {
