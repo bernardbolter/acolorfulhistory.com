@@ -22,13 +22,34 @@ const NEWSLETTER_URL = process.env.NEXT_PUBLIC_NEWSLETTER_URL?.trim() ?? ''
 type NavItem = {
   href: string
   labelKey: string
+  descKey?: string
+  soon?: boolean
 }
 
+/*
+ * Descriptor lines and the "soon" tag are placeholder copy.
+ * Small Histories goes to /prints when PRINTS_LIVE is set. Until then it
+ * points at /, because the homepage interlude anchor is not on this branch.
+ */
 const PRIMARY_LINKS: NavItem[] = [
-  { href: '/', labelKey: 'paintings' },
-  { href: '/series/mediums-of-perception', labelKey: 'mediumsOfPerception' },
-  ...(PRINTS_LIVE ? [{ href: '/prints', labelKey: 'smallHistories' }] : []),
-  { href: '/commissions', labelKey: 'commissions' },
+  { href: '/', labelKey: 'paintings', descKey: 'navPaintingsDesc' },
+  {
+    href: '/paintings?availability=available',
+    labelKey: 'availableNow',
+    descKey: 'navAvailableNowDesc',
+  },
+  {
+    href: PRINTS_LIVE ? '/prints' : '/',
+    labelKey: 'smallHistories',
+    descKey: 'navSmallHistoriesDesc',
+    soon: !PRINTS_LIVE,
+  },
+  { href: '/commissions', labelKey: 'commissions', descKey: 'navCommissionsDesc' },
+  {
+    href: '/series/mediums-of-perception',
+    labelKey: 'mediumsOfPerception',
+    descKey: 'navMopDesc',
+  },
   { href: '/about', labelKey: 'about' },
 ]
 
@@ -89,10 +110,10 @@ export default function Nav() {
     return pathname === path || pathname.startsWith(`${path}/`)
   }
 
-  const navLinkClass = (href: string) =>
-    `text-nav-link hover:underline ${
-      current(href) ? 'text-text-primary underline' : 'text-text-dark'
-    }`
+  const linkIsCurrent = (link: NavItem) => {
+    if (link.labelKey === 'smallHistories' && !PRINTS_LIVE) return false
+    return current(link.href)
+  }
 
   const quietLinkClass = (href: string) =>
     `inline-block py-0.5 hover:text-text-dark hover:underline ${
@@ -112,18 +133,6 @@ export default function Nav() {
     linksEnter ? { transitionDelay: `${itemDelayMs(index)}ms` } : undefined
 
   const secondary: { key: string; node: ReactNode }[] = [
-    {
-      key: 'available',
-      node: (
-        <Link
-          href="/paintings?availability=available"
-          className={quietLinkClass('/paintings?availability=available')}
-          onClick={closeMenu}
-        >
-          {t('availableNow')}
-        </Link>
-      ),
-    },
     {
       key: 'map',
       node: (
@@ -151,56 +160,41 @@ export default function Nav() {
     })
   }
 
-  secondary.push({
-    key: 'language',
-    node: (
-      <ul className="nav-language-list">
-        {routing.locales.map((code) => {
-          const labelKey = LANGUAGE_LABEL_KEYS[code]
-          const label = labelKey ? t(labelKey) : code
-          const selected = code === locale
-          return (
-            <li key={code}>
-              {selected ? (
-                <span aria-current="true" className="font-medium text-text-dark">
-                  {label}
-                </span>
-              ) : (
-                <Link
-                  href={pathname}
-                  locale={code}
-                  className="text-text-secondary hover:text-text-dark"
-                  onClick={closeMenu}
-                >
-                  {label}
-                </Link>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-    ),
-  })
+  for (const code of routing.locales) {
+    const labelKey = LANGUAGE_LABEL_KEYS[code]
+    const label = labelKey ? t(labelKey) : code
+    const selected = code === locale
+    secondary.push({
+      key: `lang-${code}`,
+      node: selected ? (
+        <span aria-current="true" className="font-medium text-text-dark">
+          {label}
+        </span>
+      ) : (
+        <Link
+          href={pathname}
+          locale={code}
+          className="text-text-secondary hover:text-text-dark"
+          onClick={closeMenu}
+        >
+          {label}
+        </Link>
+      ),
+    })
+  }
 
   const legalLinks = LEGAL_NAV_LINKS.filter(
     (item): item is { labelKey: 'impressum' | 'datenschutz'; href: string } =>
       Boolean(item.href)
   )
 
-  if (legalLinks.length > 0) {
+  for (const item of legalLinks) {
     secondary.push({
-      key: 'legal',
+      key: item.labelKey,
       node: (
-        <p>
-          {legalLinks.map((item, index) => (
-            <span key={item.labelKey}>
-              {index > 0 ? <span aria-hidden="true"> · </span> : null}
-              <Link href={item.href} className={quietLinkClass(item.href)} onClick={closeMenu}>
-                {t(item.labelKey)}
-              </Link>
-            </span>
-          ))}
-        </p>
+        <Link href={item.href} className={quietLinkClass(item.href)} onClick={closeMenu}>
+          {t(item.labelKey)}
+        </Link>
       ),
     })
   }
@@ -317,8 +311,9 @@ export default function Nav() {
               </p>
             </div>
 
-            <ul className="mt-8 flex flex-col gap-1">
+            <ul className="mt-8 flex flex-col gap-[1.125rem]">
               {PRIMARY_LINKS.map((link, index) => {
+                const active = linkIsCurrent(link)
                 return (
                   <li
                     key={link.labelKey}
@@ -327,17 +322,38 @@ export default function Nav() {
                   >
                     <Link
                       href={link.href}
-                      className={`inline-block py-1.5 ${navLinkClass(link.href)}`}
+                      aria-current={active ? 'page' : undefined}
+                      className="nav-primary-link"
                       onClick={closeMenu}
                     >
-                      {t(link.labelKey)}
+                      <span
+                        aria-hidden="true"
+                        className={`nav-primary-mark ${active ? 'nav-primary-mark--on' : ''}`}
+                      />
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="font-card text-[1.375rem] font-normal leading-tight text-text-dark">
+                            {t(link.labelKey)}
+                          </span>
+                          {link.soon ? (
+                            <span className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-text-muted">
+                              {t('navSoon')}
+                            </span>
+                          ) : null}
+                        </span>
+                        {link.descKey ? (
+                          <span className="mt-0.5 block text-[0.75rem] font-normal leading-snug text-text-muted">
+                            {t(link.descKey)}
+                          </span>
+                        ) : null}
+                      </span>
                     </Link>
                   </li>
                 )
               })}
             </ul>
 
-            <div className="mt-auto flex flex-col gap-2 pt-10 text-[0.8125rem] font-normal leading-snug">
+            <div className="nav-quiet-row mt-auto flex flex-wrap items-baseline pt-10 text-[0.8125rem] font-normal leading-snug">
               {secondary.map((item, index) => {
                 return (
                   <div
