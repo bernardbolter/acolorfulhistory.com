@@ -307,7 +307,6 @@ body {
 }
 
 .nav-primary-mark {
-  @apply bg-paint-burnt-amber;
   width: 0.5rem;
   height: 0.5rem;
   margin-top: 0.45rem;
@@ -341,6 +340,10 @@ body {
 
   .nav-item-motion {
     transform: none !important;
+  }
+
+  .nav-primary-mark {
+    transition: none;
   }
 }
 

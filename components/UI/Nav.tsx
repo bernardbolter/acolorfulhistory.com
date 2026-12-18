@@ -24,6 +24,8 @@ type NavItem = {
   labelKey: string
   descKey?: string
   soon?: boolean
+  /** Logo-letter fill. See PRIMARY_LINKS. */
+  navColor: string
 }
 
 /*
@@ -31,26 +33,46 @@ type NavItem = {
  * Small Histories goes to /prints when PRINTS_LIVE is set. Until then it
  * points at /, because the homepage interlude anchor is not on this branch.
  */
+/*
+ * Square colours follow the logo, one letter each, in word order.
+ * There is no Shop item, so C (the letter after A) is on Available now.
+ * F is paint-sky-warm, #A8D6E8, which disappears on the panel;
+ * Mediums of Perception uses U, paint-sky-vivid.
+ *   Paintings            A          paint-deep-gold
+ *   Available now        C          paint-burnt-amber
+ *   Small Histories      O          paint-terracotta
+ *   Commissions          L          paint-dusty-salmon
+ *   Mediums of Perception U         paint-sky-vivid
+ *   About                L (last)   paint-gate
+ */
 const PRIMARY_LINKS: NavItem[] = [
-  { href: '/', labelKey: 'paintings', descKey: 'navPaintingsDesc' },
+  { href: '/', labelKey: 'paintings', descKey: 'navPaintingsDesc', navColor: 'bg-paint-deep-gold' },
   {
     href: '/paintings?availability=available',
     labelKey: 'availableNow',
     descKey: 'navAvailableNowDesc',
+    navColor: 'bg-paint-burnt-amber',
   },
   {
     href: PRINTS_LIVE ? '/prints' : '/',
     labelKey: 'smallHistories',
     descKey: 'navSmallHistoriesDesc',
     soon: !PRINTS_LIVE,
+    navColor: 'bg-paint-terracotta',
   },
-  { href: '/commissions', labelKey: 'commissions', descKey: 'navCommissionsDesc' },
+  {
+    href: '/commissions',
+    labelKey: 'commissions',
+    descKey: 'navCommissionsDesc',
+    navColor: 'bg-paint-dusty-salmon',
+  },
   {
     href: '/series/mediums-of-perception',
     labelKey: 'mediumsOfPerception',
     descKey: 'navMopDesc',
+    navColor: 'bg-paint-sky-vivid',
   },
-  { href: '/about', labelKey: 'about' },
+  { href: '/about', labelKey: 'about', navColor: 'bg-paint-gate' },
 ]
 
 function pathOf(href: string) {
@@ -328,7 +350,7 @@ export default function Nav() {
                     >
                       <span
                         aria-hidden="true"
-                        className={`nav-primary-mark ${active ? 'nav-primary-mark--on' : ''}`}
+                        className={`nav-primary-mark ${link.navColor} ${active ? 'nav-primary-mark--on' : ''}`}
                       />
                       <span className="min-w-0">
                         <span className="flex flex-wrap items-baseline gap-x-2">
