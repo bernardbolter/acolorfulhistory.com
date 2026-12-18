@@ -200,7 +200,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  /* Was 2px. +12px between the wordmark and the List / Map toggle. */
+  gap: 14px;
 }
 
 .logo-chrome-spacer {
@@ -222,6 +223,8 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.1rem;
+  /* Left 1.25rem matches .logo-wordmark-chrome, so the pill's left edge
+     meets the wordmark. Measured at 20px for both. */
   padding: 0.1rem 1rem 0.25rem 1.25rem;
   max-width: max-content;
 }
