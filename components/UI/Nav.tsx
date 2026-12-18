@@ -217,7 +217,7 @@ export default function Nav() {
           ${isMenuOpen ? 'top-14' : 'top-2.5'}
         `}
       >
-        <div className="nav-chrome-cluster chrome-surface chrome-surface--from-right">
+        <div className="nav-chrome-cluster">
           <button
             type="button"
             className="nav-menu-toggle relative focus:outline-none"

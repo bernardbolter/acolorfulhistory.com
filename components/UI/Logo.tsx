@@ -48,8 +48,7 @@ export default function Logo() {
           tabIndex={isMenuOpen ? -1 : 0}
           aria-disabled={isMenuOpen || undefined}
           className={`
-            logo-wordmark-chrome chrome-surface chrome-surface--from-left
-            chrome-surface--soft chrome-surface--static
+            logo-wordmark-chrome
             focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-text-dark
             ${isMenuOpen ? 'pointer-events-none' : 'pointer-events-auto'}
           `}
@@ -79,7 +78,7 @@ export default function Logo() {
             `}
             aria-hidden={isMenuOpen || undefined}
           >
-            <div className="logo-meta-chrome chrome-surface chrome-surface--from-left chrome-surface--soft chrome-surface--static">
+            <div className="logo-meta-chrome">
               <div
                 className="flex h-8 items-center rounded-[12px] bg-black/[0.06] p-0.5"
                 role="group"
