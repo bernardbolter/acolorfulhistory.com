@@ -9,6 +9,8 @@ export const RESERVED_SLUGS = new Set([
   'commissions',
   'paintings',
   'about',
+  'impressum',
+  'datenschutz',
   'store',
   'shop',
   'fieldnotes',
