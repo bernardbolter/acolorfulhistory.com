@@ -1,9 +1,9 @@
 # CLAUDE.md — acolorfulhistory.com
 
-Standing context for this repo. Every fact here was verified against code on
-16 September 2026 by the three read-only audits in `docs/artwork/`:
-`addendum-route-component-inventory.md`, `addendum-style-guide-reconciliation.md`,
-`addendum-docs-inventory.md`. Where this file and a doc disagree, this file wins.
+Standing context for this repo. Every fact here was checked against the code on
+18 December 2026. The 16 September 2026 audits in `docs/artwork/`
+(`addendum-route-component-inventory.md`, `addendum-style-guide-reconciliation.md`,
+`addendum-docs-inventory.md`) remain the earlier inventory. Where this file and a doc disagree, this file wins.
 Where this file and the code disagree, say so rather than assuming.
 
 ---
@@ -12,8 +12,10 @@ Where this file and the code disagree, say so rather than assuming.
 
 The commerce and narrative site for Bernard Bolter's *A Colorful History* —
 paintings made by transferring a historical photograph onto canvas and completing
-it in painted fields. It sells **commissions** (the business), **print sets**, and
-**Mediums of Perception** editions.
+it in painted fields. Launch focus is finished original paintings for sale,
+plus the five-print set. Commissions come second. The site keeps A Colorful
+History, Mediums of Perception, Gates of Perception, and Mediums of War.
+Breaking Down Art moves to its own website.
 
 It consumes a Payload CMS archive hosted separately at bernardbolter.com, which is
 the single source of truth for all artwork data across several sites.
@@ -59,7 +61,7 @@ Documented in `.env.example`. Two that agents often need:
 
 | Variable | Role | When unset |
 |---|---|---|
-| `NEIGHBORHOOD_INQUIRY_EMAIL` | Inquiry mailto for `/commissions` (also settable on the Payload `neighborhood-page` global). | Form falls back to clipboard copy of the drafted brief. |
+| `NEIGHBORHOOD_INQUIRY_EMAIL` | Inquiry mailto for `/commissions`. That page reads this env var only. | Form falls back to clipboard copy of the drafted brief. |
 | `NEXT_PUBLIC_NEWSLETTER_URL` | Homepage newsletter band CTA (Substack or similar). | Band does not render. |
 
 Never print or commit values from `.env.local`.
@@ -68,7 +70,9 @@ Never print or commit values from `.env.local`.
 
 Next 16.1.6 App Router · React 19.2 · Tailwind **3.4** (not v4) · Payload CMS v3
 over REST · next-intl 4.8 (en/de) · MapLibre + `@vis.gl/react-maplibre` +
-Protomaps · GSAP 3.15 · MindAR · Vendure (present but unconfigured).
+Protomaps · GSAP 3.15 · Vendure (shop URL from `NEXT_PUBLIC_VENDURE_SHOP_API`; `lib/vendure.ts` sends no channel token).
+
+There is no `mind-ar` dependency. `components/AR/ARViewer.tsx` is a stub: it plays archive clips and does not run MindAR.
 
 Locale middleware is **`proxy.ts`**, not `middleware.ts`. There is no
 `middleware.ts` and no `app/**/not-found.tsx`. There are no tests.
@@ -107,6 +111,9 @@ These are not preferences. Breaking one is a bug.
 - **`SITE_SERIES_SLUGS` in `lib/siteSeries.ts` is the site-scope allowlist** — not
   Payload's `published` status, which is archive-wide across all of Bernard's sites
   (~217 works). A series appears on this site only if its slug is in that list.
+  As of 18 December 2026 the list is `a-colorful-history`, `gates-of-perception`,
+  `mediums-of-perception`, and `mediums-of-war`. Breaking Down Art is removed;
+  `mediums-of-war` stays.
   See `docs/artwork/decision-keep-site-series-allowlist.md`.
 - **Every artwork query must route through `buildSiteSeriesWhereParams`.** The
   triptych sibling query (`getTriptychPanelsForArtwork`) does so as of `fc064c8`.
@@ -115,9 +122,10 @@ These are not preferences. Breaking one is a bug.
 - **Fetch depth must match the mapper being used.** `mapPayloadArtworkForList`
   needs depth 1; `mapPayloadArtworkToArtwork` needs depth 2 (AR poster images are a
   relation inside an array). Mismatches are silent data loss, not just waste.
-- **`forsale` is derived from `getUnifiedAvailabilityFromDoc`** and is true for
-  19 of 79 site records. Nothing may treat it as "has a buy button" — commissions,
-  not inventory, are the business.
+- **`forsale` is derived from `getUnifiedAvailabilityFromDoc`** in
+  `lib/mappers/artworkFromPayload.ts`. Nothing may treat it as "has a buy button"
+  until the commerce boundary exists. The September count (19 of 79) predates
+  removing Breaking Down Art and has not been recounted.
 
 ---
 
@@ -129,7 +137,6 @@ An agentic pass will find these and may assume they are intentional. They are no
 |---|---|
 | Lint baseline | **11 errors / 7 warnings** on `main`. New work must not exceed that count. Comparative check only — never report lint as "clean." |
 | `lib/vendure.ts` | Sends no `vendure-token` header for the `a-colorful-history` channel. |
-| `lib/siteSeries.ts` `SITE_SERIES_SLUGS` | Still admits Breaking Down Art (3 records) and the three Mediums of War paintings filed under `mediums-of-perception` (`world-war-one`, `world-war-two`, `vietnam-war-in-video-stills`). Build-spec §1 site split is not yet applied. |
 | Artwork page archive link | Always shown (ungated). Spec wants prominence gated on record depth; no rule chosen yet. |
 | `lib/prints.ts` `PRINTS_LIVE` | `false` — homepage “set of five” funnel shows Coming soon until Phase 6 flips it and `/prints` ships. |
 
@@ -145,12 +152,9 @@ took eight briefs — **do not edit it** unless a phase explicitly says to.
 The old `components/hero/` stack and the other dormant Artworks/Landing/Loader
 files were deleted in Phase 0 (`fc064c8`).
 
-**Only `components/Home/HomeListControls.tsx` remains dormant**, deliberately —
-a complete filter bar imported nowhere (`PaintingList.tsx:34` is a comment). Its
-styles (`globals.css:1634–1674`) and data layer (`getHomepageFacets` in
-`lib/homepageArtworks.ts:227`) are live-but-unused. It mounts on `/paintings` in
-Phase 3 of `docs/build-spec.md`. Do not mount it anywhere else, and do not mount
-it on `/`.
+**`components/Home/HomeListControls.tsx` is live on `/paintings`.** `PaintingList`
+renders it when `showControls` is set, and `app/[locale]/paintings/page.tsx` sets
+that prop. The homepage does not. Do not mount the filter bar on `/`.
 
 Fourteen other `lib/` and `helpers/` exports are called nowhere; the inventory
 lists them with line numbers.
