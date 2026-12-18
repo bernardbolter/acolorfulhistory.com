@@ -10,6 +10,7 @@ export const RESERVED_SLUGS = new Set([
   'paintings',
   'about',
   'store',
+  'shop',
   'fieldnotes',
   'archive.jsonld',
   'design-system',

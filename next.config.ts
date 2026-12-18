@@ -46,6 +46,16 @@ const nextConfig = {
         destination: '/paintings',
         permanent: true,
       },
+      {
+        source: '/:locale(en|de)/store',
+        destination: '/:locale/shop',
+        permanent: true,
+      },
+      {
+        source: '/store',
+        destination: '/shop',
+        permanent: true,
+      },
     ]
   },
 }
