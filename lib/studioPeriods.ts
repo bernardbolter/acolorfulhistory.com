@@ -9,9 +9,9 @@
 export type StudioPeriodStatus = 'open' | 'full' | 'none-scheduled'
 
 export type StudioPeriodTiers = {
-  /** 80 cm / 30 in square — USD, trip-ladder large. */
+  /** 80×80 cm — EUR, side in cm × 10. */
   large: number
-  /** 50 cm / 20 in square — USD. Small-tier ladder beyond trip 1 is unspecified. */
+  /** 50×50 cm — EUR, side in cm × 10. */
   small: number
 }
 
@@ -31,7 +31,7 @@ export type StudioPeriod = {
   slotsTaken: number
   currentPriceByTier: StudioPeriodTiers
   status: StudioPeriodStatus
-  /** Rung of the published trip ladder (trip 1 = $800 large). */
+  /** Studio trip. Large price is €800 on every trip. */
   tripNumber: number
 }
 
@@ -61,7 +61,7 @@ const NEXT_STUDIO_PERIOD: StudioPeriod | null = {
   status: 'open',
   currentPriceByTier: {
     large: 800,
-    small: 450,
+    small: 500,
   },
 }
 

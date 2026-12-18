@@ -22,6 +22,7 @@ export interface NeighborhoodInquiryFormProps {
     modeTaken: string
     size: string
     sizeLarge: string
+    sizeWide: string
     sizeSmall: string
     sizeUnsure: string
     note: string
@@ -65,6 +66,7 @@ function sizeLabel(
   labels: NeighborhoodInquiryFormProps['labels']
 ): string {
   if (size === 'large') return labels.sizeLarge
+  if (size === 'wide') return labels.sizeWide
   if (size === 'small') return labels.sizeSmall
   if (size === 'unsure') return labels.sizeUnsure
   return size
@@ -190,8 +192,9 @@ export default function NeighborhoodInquiryForm({
             <option value="" disabled>
               —
             </option>
-            <option value="large">{labels.sizeLarge}</option>
             <option value="small">{labels.sizeSmall}</option>
+            <option value="wide">{labels.sizeWide}</option>
+            <option value="large">{labels.sizeLarge}</option>
             <option value="unsure">{labels.sizeUnsure}</option>
           </select>
         </label>
