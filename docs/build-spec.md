@@ -13,6 +13,10 @@ path and line number below came from those. Nothing here was inferred from a doc
 `docs/` without checking the code — several of those documents describe reversed
 decisions.
 
+## Dec 2026 direction
+
+Checked 18 December 2026. Launch focus is finished original paintings for sale, plus the five-print set. Commissions come second. Original prices, EUR: 50×50 €500, 50×100 €700, 80×80 €800. The configurator (§7) and map filters (§8) are deprioritised.
+
 ---
 
 ## 0. How to use this with an agent
@@ -40,7 +44,7 @@ them.
 
 | Question | Decision |
 |---|---|
-| What does this site sell? | **Commissions.** Prints are customer acquisition. Editions are a third line. |
+| What does this site sell? | **Finished originals for sale, and the five-print set.** Commissions come second. December 2026; this replaces the September line that commissions are the business. |
 | Print packet price | **€35**, one price for all destinations, pegged to the US cost. EUR only — costs are in euros, so no FX exposure and one Vendure currency. |
 | Does the price vary by region? | **No.** Absorbing US postage later is an announced promotion, never a permanently lower US price. |
 | MoP A3 triptych print set | **€150**, signed and numbered, shipping included. Edition of 15. |
@@ -108,35 +112,35 @@ That is why `lib/reservedSlugs.ts` exists. **Every new top-level route must be a
 to `RESERVED_SLUGS` in the same commit that creates it**, or it will be shadowed by,
 or shadow, an artwork slug.
 
-Current `RESERVED_SLUGS`: `series`, `map`, `experience`, `neighborhood`, `about`,
-`store`, `fieldnotes`, `archive.jsonld`, `design-system`. Note `fieldnotes` is
-reserved with no route file — that is intentional headroom, not a bug.
+Current `RESERVED_SLUGS`: `series`, `map`, `experience`, `neighborhood`, `commissions`,
+`paintings`, `about`, `store`, `fieldnotes`, `archive.jsonld`, `design-system`.
+`prints` is not reserved yet. Note `fieldnotes` is reserved with no route file —
+that is intentional headroom, not a bug.
 
 ### 3.1 Target routes
 
 | Route | State now | Target |
 |---|---|---|
-| `/` | The artwork list (`PaintingList` + `HeroListItem`) | Homepage proper: hero settles → fault line → three funnels → newsletter band. §3.2 |
-| `/paintings` | Does not exist | The list, moved off `/`, with the filter bar on. **Add `paintings` to `RESERVED_SLUGS`.** |
-| `/[slug]` | Artwork page, real | Thinned. §3.3 |
+| `/` | Homepage bands: hero, fault line, three funnels, studio line, newsletter (`HomePageShell`) | Done. §3.2 |
+| `/paintings` | The list, with `HomeListControls`. `paintings` is in `RESERVED_SLUGS` | Done |
+| `/[slug]` | Thinned. `StoryColumns` is unmounted, `CommissionAsk` is mounted, archive link is always shown | §3.3 done. Archive-link prominence is still ungated |
 | `/[slug]/ar` | Real | Unchanged. |
-| `/commissions` | Lives at `/neighborhood` | Rename the route; keep `NeighborhoodPageShell`. **Add `commissions` to `RESERVED_SLUGS`, keep `neighborhood` reserved, and redirect `/neighborhood` → `/commissions`.** |
-| `/commissions/configure` | Does not exist | The configurator. §7 |
+| `/commissions` | Live at `/commissions`, with a permanent redirect from `/neighborhood`. Both slugs are reserved | Done |
+| `/commissions/configure` | Does not exist | The configurator. §7. Deprioritised December 2026 |
 | `/prints` | Does not exist | The print packet. **Add to `RESERVED_SLUGS`.** |
 | `/series/mediums-of-perception` | Real | Unchanged. Reached from the homepage as a link, not a funnel — it carries the intellectual base of the whole practice, and the AR, and its own editions. |
 | `/series/mediums-of-perception/[city]` | Real, with `TriptychCommerce` | Unchanged. |
-| `/series` | Redirects to `/` | Redirect to `/paintings` instead, once that exists. |
-| `/map` | Real | One map, three filters. §8 |
+| `/series` | Permanent redirect to `/paintings`. Nested Mediums of Perception routes stay | Done |
+| `/map` | Real. `FilterSort` is city checkboxes plus latest / oldest / random | Three filters. §8. Deprioritised December 2026 |
 | `/experience` | Real | Unchanged. |
 | `/about` | `PlaceholderPage` | Real content, eventually. Not in this build. |
 | `/store` | `PlaceholderPage` | **Stays a placeholder.** Reserved for when Vendure is live and there is a real cart. `/prints` is the product page; it does not need `/store`. |
 | `/design-system` | Real internal preview | Keep. Extend it with the commerce styles from §9. |
 | `/archive.jsonld` | Real | Unchanged. |
 
-Series routes beyond MoP do not get built. The site split removes the need for them,
-and the three dead nav stubs at `components/UI/Nav.tsx:36–38` (Breaking Down Art,
-Gates of Perception, Mediums of War) should point at bernardbolter.com or be removed
-— not at new local routes.
+Series routes beyond Mediums of Perception do not get built. The nav series group
+links to `/series/mediums-of-perception` only. Breaking Down Art is not a route on
+this site.
 
 ### 3.2 Homepage
 
@@ -721,29 +725,28 @@ static fallback and logs the downgrade. Then, against the live shop in a local s
 only: the adapter successfully reads the channel and at least one product, and §4.5's
 four checks are recorded with real answers.
 
-### Phase 2 — Studio periods
+### Phase 2 — Studio periods · **DONE 7 Oct 2026**
 §5.1. `lib/studioPeriods.ts` plus the homepage dynamic line and the block on
 `/commissions`.
 
 *Gate:* the line renders real numbers from the static object on both surfaces.
 
-### Phase 3 — `/paintings` and the filter bar
+### Phase 3 — `/paintings` and the filter bar · **DONE 8 Oct 2026**
 Move the list off `/`. Add `paintings` to `RESERVED_SLUGS`. Mount
-`HomeListControls`. Its styles (`globals.css:1634–1674`) and data layer
-(`getHomepageFacets`, `lib/homepageArtworks.ts:227`) are already live and unused.
+`HomeListControls`. Its styles and `getHomepageFacets` are what `/paintings` uses.
 Redirect `/series` → `/paintings`.
 
 *Gate:* every filter and sort returns correct results; availability filter correct
 now that Phase 0 fixed the fallthrough.
 
-### Phase 4 — `/commissions`
+### Phase 4 — `/commissions` · **DONE 7 Oct 2026**
 §6. Rename the route, add both slugs to `RESERVED_SLUGS`, redirect `/neighborhood`.
 Build the full page on static defaults.
 
 *Gate:* the page renders complete with `fromCms: false`; the inquiry form's
 `mailto:` and clipboard fallback both work.
 
-### Phase 5 — Homepage restructure
+### Phase 5 — Homepage restructure · **DONE 9 Oct 2026**
 §3.2. Four bands. Touches the hero, which is why it is not earlier.
 
 *Gate:* the hero animation is unchanged — same choreography, same timing. Verify
@@ -755,20 +758,21 @@ terminal from §4.3.
 
 *Gate:* a five-item selection reaches the terminal with all five slugs intact.
 
-### Phase 7 — The configurator
+### Phase 7 — The configurator · **deprioritised December 2026**
 §7. Highest design risk, no dependencies on anything above except the pool.
 
 *Gate:* both choices persist through to a submitted proposal; disclaimer present;
 sky options narrow correctly on contemporary colour sources.
 
-### Phase 8 — Map filters
+### Phase 8 — Map filters · **deprioritised December 2026**
 §8. Extend `FilterSort`.
 
 *Gate:* all three filters correct; the unmade-photograph filter routes into the
 configurator.
 
-The artwork page thinning (§3.3) can go anywhere after Phase 0. It is small and
-independent.
+Artwork-page thinning (§3.3) is **DONE 8 Oct 2026**. `StoryColumns` is unmounted,
+`CommissionAsk` is on the artwork page, and the archive link is still shown on every
+record.
 
 ---
 
@@ -776,8 +780,9 @@ independent.
 
 Phase 0 was specified as eight line-numbered fixes. Four of them acted as probes and
 turned up bugs no audit had found, because the audits read code while these were only
-visible once the code was touched. Recorded here because the remaining items are
-Phase 1 work.
+visible once the code was touched. The `forsale` derivation and the exhaustive
+status map landed in Phase 0b. The notes below record the bug and that fix. Phase 1
+is still the commerce boundary, and it must not invent a second `forsale`.
 
 ### Two fields, two enums, and one broken bridge
 
@@ -786,18 +791,11 @@ Phase 1 work.
 | `doc.availabilityStatus` (archive-wide) | `available` · `sold` · `not-for-sale` · `on-loan` |
 | `doc.ach.mop.availabilityStatus` | `original-available` · `sold` · `prints-only` |
 
-`buildArtworkFields` derives `forsale` from `raw.availabilityStatus ===
-'original-available'`, where `raw = mergeAchFields(doc)` — a shallow
-`{...doc, ...doc.ach}`. The field actually lives at `doc.ach.mop.availabilityStatus`,
-so the shallow spread never reaches it and `raw.availabilityStatus` resolves to the
-*archive* field, compared against a string from the *MoP* enum. **It has never
-matched: `forsale` is false for all 220 records.** Nothing reads it today, so it is
-dormant — but Phase 6 will.
-
-**Fix it in Phase 1, and not in the mapper.** `lib/unifiedAvailability.ts` exists to
-reconcile these two layers into one answer; `buildArtworkFields` doing its own
-comparison duplicates that job badly enough to have been wrong for months. Derive
-`forsale` from `getUnifiedAvailability`, at the commerce boundary where it belongs.
+That bridge was wrong: a shallow merge never reached `doc.ach.mop.availabilityStatus`,
+so `forsale` stayed false. Phase 0b fixed it in the mapper.
+`lib/mappers/artworkFromPayload.ts` sets `forsale` from
+`getUnifiedAvailabilityFromDoc(doc) === 'available'`. `lib/unifiedAvailability.ts`
+holds the exhaustive `ARCHIVE_STATUS_MAP`. Do not derive `forsale` again somewhere else.
 
 ### What was live and wrong
 
@@ -812,18 +810,11 @@ in both `resolveUnifiedAvailability` and `getStatusBadgeAvailability`, the
 `UnifiedAvailability` union was widened to carry them, and the badge was moved onto
 `next-intl` — it had been hardcoded English on an EN/DE site since it was written.
 
-### The structural fix, for Phase 1
+### The structural fix — done in Phase 0b
 
-`reserved` and `on-consignment` remain in the Set and would read as "Sold" the day
-they appear. A reserved work is held for someone and still owned; a consigned work is
-sitting in a gallery. That is the same bug a fourth time.
-
-**Three rounds of special-casing means the abstraction is inverted.** A Set named
-`ARCHIVE_SOLD_STATUSES` treats sold as the default and every other state as an
-exception, when only `sold` means sold. Replace it with an exhaustive
-`Record<ArchiveStatus, UnifiedAvailability>` — the shape `StatusBadge`'s
-`STATUS_KEYS` now has — so a new status fails the typecheck until someone gives it a
-deliberate answer instead of silently becoming a false claim.
+`ARCHIVE_STATUS_MAP` in `lib/unifiedAvailability.ts` is that exhaustive record.
+`reserved` and `on-consignment` map to `not-for-sale`. A new archive status fails
+the typecheck until it has an entry.
 
 This also settles a smaller question rather than leaving it open. The two functions'
 fallthroughs now differ: `resolveUnifiedAvailability` must return a union member so it
@@ -905,11 +896,8 @@ Marked so an agent does not fill these in with something plausible.
   for product copy, the SKU, and any certificate. Measure an existing Colorful History
   print. Until then, no paper-size label goes anywhere near the catalogue — "A5" was
   wrong and had already reached three documents.
-- **Is *Venice in the Middle* still an ACH product?** An earlier note makes it the
-  first single-painting print product for this store. It predates the site split, and
-  under the locked test — a photograph of a place, painted — Breaking Down Art fails.
-  It should move to bernardbolter.com with the rest of that series. Confirm before
-  anything gets built.
+- ***Venice in the Middle* moves to the Breaking Down Art site.** Closed
+  18 December 2026. It is not an ACH print. Do not build it here.
 - **Sky option names.** Three to five, each referencing a real existing painting's
   sky. Bernard names them.
 - **The city and trip cadences do not align** — six city releases a year against two
