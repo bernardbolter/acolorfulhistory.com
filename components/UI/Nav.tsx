@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link, routing, usePathname } from '@/i18n/routing'
 import { useHistory } from '@/providers/HistoryProvider'
 import { LEGAL_NAV_LINKS } from '@/lib/legalLinks'
-import { PRINTS_LIVE } from '@/lib/prints'
 
 type NavPhase = 'closed' | 'open' | 'closing'
 
@@ -23,48 +22,32 @@ type NavItem = {
   href: string
   labelKey: string
   descKey?: string
-  soon?: boolean
   /** Logo-letter fill. See PRIMARY_LINKS. */
   navColor: string
 }
 
+/* Descriptor lines are placeholder copy. */
 /*
- * Descriptor lines and the "soon" tag are placeholder copy.
- * Small Histories goes to /prints when PRINTS_LIVE is set. Until then it
- * points at /, because the homepage interlude anchor is not on this branch.
- */
-/*
- * Square colours follow the logo, one letter each, in word order.
- * There is no Shop item, so C (the letter after A) is on Available now.
- * F is paint-sky-warm, #A8D6E8, which disappears on the panel;
- * Mediums of Perception uses U, paint-sky-vivid.
- *   Paintings            A          paint-deep-gold
- *   Available now        C          paint-burnt-amber
- *   Small Histories      O          paint-terracotta
- *   Commissions          L          paint-dusty-salmon
- *   Mediums of Perception U         paint-sky-vivid
- *   About                L (last)   paint-gate
+ * Square colours follow the logo, one letter each.
+ *   Paintings             A          paint-deep-gold
+ *   Shop                  C          paint-burnt-amber
+ *   Commissions           second O   paint-mid-green
+ *   Mediums of Perception U          paint-sky-vivid
+ *   About                 last L     paint-gate
  */
 const PRIMARY_LINKS: NavItem[] = [
   { href: '/', labelKey: 'paintings', descKey: 'navPaintingsDesc', navColor: 'bg-paint-deep-gold' },
   {
-    href: '/paintings?availability=available',
-    labelKey: 'availableNow',
-    descKey: 'navAvailableNowDesc',
+    href: '/shop',
+    labelKey: 'shop',
+    descKey: 'navShopDesc',
     navColor: 'bg-paint-burnt-amber',
-  },
-  {
-    href: PRINTS_LIVE ? '/prints' : '/',
-    labelKey: 'smallHistories',
-    descKey: 'navSmallHistoriesDesc',
-    soon: !PRINTS_LIVE,
-    navColor: 'bg-paint-terracotta',
   },
   {
     href: '/commissions',
     labelKey: 'commissions',
     descKey: 'navCommissionsDesc',
-    navColor: 'bg-paint-dusty-salmon',
+    navColor: 'bg-paint-mid-green',
   },
   {
     href: '/series/mediums-of-perception',
@@ -132,10 +115,7 @@ export default function Nav() {
     return pathname === path || pathname.startsWith(`${path}/`)
   }
 
-  const linkIsCurrent = (link: NavItem) => {
-    if (link.labelKey === 'smallHistories' && !PRINTS_LIVE) return false
-    return current(link.href)
-  }
+  const linkIsCurrent = (link: NavItem) => current(link.href)
 
   const quietLinkClass = (href: string) =>
     `inline-block py-0.5 hover:text-text-dark hover:underline ${
@@ -357,11 +337,6 @@ export default function Nav() {
                           <span className="font-card text-[1.375rem] font-normal leading-tight text-text-dark">
                             {t(link.labelKey)}
                           </span>
-                          {link.soon ? (
-                            <span className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-text-muted">
-                              {t('navSoon')}
-                            </span>
-                          ) : null}
                         </span>
                         {link.descKey ? (
                           <span className="mt-0.5 block text-[0.75rem] font-normal leading-snug text-text-muted">
