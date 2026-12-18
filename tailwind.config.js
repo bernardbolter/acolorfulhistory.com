@@ -110,7 +110,7 @@ module.exports = {
         'nav-panel': '470px',
       },
       width: {
-        'nav-panel': '300px',
+        'nav-panel': '380px',
         logo: '200px',
         'arrow-btn': '30px',
       },

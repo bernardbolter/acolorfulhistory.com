@@ -26,11 +26,16 @@ export default function Logo() {
     else if (isMapView) rememberBrowseView('map')
   }, [isListView, isMapView])
 
-  // Open-state shift: calc(100% - 318px). Tied to ColorLogo 298px + 1.25rem
-  // left chrome. decision-four-open-calls-pass-2.md §2.
+  // Open-state shift. ColorLogo is 298px, and .logo-wordmark-chrome adds
+  // 1.25rem (20px) on the left, so the wrapper sits 20px left of the ink.
+  // Mobile padding is 24px: the ink's right edge lands 24px in from the
+  // screen, wrapper at calc(100% - 342px).
+  // Desktop panel is 380px with 32px padding: the ink's left edge lands
+  // 32px inside the panel, wrapper at calc(100% - 368px).
   // delay-150 lets the browse toggle leave before the wordmark flies.
-  // The panel still waits PANEL_OPEN_DELAY_MS (350ms).
-  const openShiftClass = 'left-[calc(100%-318px)] delay-150'
+  // The panel still waits PANEL_OPEN_DELAY_MS (350ms). Duration is unchanged.
+  const openShiftClass =
+    'left-[calc(100%-342px)] l:left-[calc(100%-368px)] delay-150'
 
   return (
     <>
