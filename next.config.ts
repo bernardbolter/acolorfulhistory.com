@@ -38,12 +38,12 @@ const nextConfig = {
       },
       {
         source: '/:locale(en|de)/series',
-        destination: '/:locale/paintings',
+        destination: '/:locale',
         permanent: true,
       },
       {
         source: '/series',
-        destination: '/paintings',
+        destination: '/',
         permanent: true,
       },
       {
@@ -54,6 +54,16 @@ const nextConfig = {
       {
         source: '/store',
         destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|de)/paintings',
+        destination: '/:locale',
+        permanent: true,
+      },
+      {
+        source: '/paintings',
+        destination: '/',
         permanent: true,
       },
     ]

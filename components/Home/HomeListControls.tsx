@@ -9,6 +9,7 @@ import type { UnifiedAvailability } from '@/lib/unifiedAvailability'
 interface HomeListControlsProps {
   facets: HomepageFacets
   filters: HomepageFilters
+  omitSeries?: boolean
 }
 
 function decadeLabel(decadeStart: string): string {
@@ -32,7 +33,7 @@ function availabilityLabelKey(value: UnifiedAvailability): string {
   }
 }
 
-export default function HomeListControls({ facets, filters }: HomeListControlsProps) {
+export default function HomeListControls({ facets, filters, omitSeries = false }: HomeListControlsProps) {
   const t = useTranslations()
   const router = useRouter()
   const pathname = usePathname()
@@ -47,6 +48,7 @@ export default function HomeListControls({ facets, filters }: HomeListControlsPr
       params.set('sort', next.sort)
     }
     if (next.series) params.set('series', next.series)
+    if (next.country) params.set('country', next.country)
     if (next.city) params.set('city', next.city)
     if (next.decade) params.set('decade', next.decade)
     if (next.availability) params.set('availability', next.availability)
@@ -93,6 +95,7 @@ export default function HomeListControls({ facets, filters }: HomeListControlsPr
           </select>
         </label>
 
+        {omitSeries ? null : (
         <label className="home-list-control">
           <span className="home-list-control-label">{t('series')}</span>
           <select
@@ -113,6 +116,7 @@ export default function HomeListControls({ facets, filters }: HomeListControlsPr
             ))}
           </select>
         </label>
+        )}
 
         <label className="home-list-control">
           <span className="home-list-control-label">{t('filterCity')}</span>
@@ -123,6 +127,7 @@ export default function HomeListControls({ facets, filters }: HomeListControlsPr
               pushFilters({
                 ...filters,
                 city: event.target.value || undefined,
+                country: event.target.value ? undefined : filters.country,
               })
             }
           >

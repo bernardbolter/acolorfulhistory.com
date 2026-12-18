@@ -12,7 +12,10 @@ import {
   isSiteSeriesSlug,
   SITE_SERIES_SLUGS,
 } from '@/lib/siteSeries'
+import { cache } from 'react'
 import type { Artwork } from '@/types/artwork'
+import { countryForCity } from '@/lib/places'
+import { orderHomePaintings } from '@/lib/homeListOrder'
 import type { PayloadArtworkDocument, PayloadSeriesDocument } from '@/types/payload'
 
 export type HomepageSort = 'random' | 'recent' | 'chronological'
@@ -24,6 +27,8 @@ export interface HomepageFilters {
   /** Decade start year, e.g. "1890" for the 1890s. */
   decade?: string
   availability?: UnifiedAvailability
+  /** ISO country code, e.g. "de". */
+  country?: string
 }
 
 export interface HomepageFacets {
@@ -57,6 +62,7 @@ export function parseHomepageFilters(
     series: pick('series'),
     city: pick('city'),
     decade: pick('decade'),
+    country: pick('country')?.toLowerCase(),
     availability:
       availability === 'available' ||
       availability === 'sold' ||
@@ -76,8 +82,14 @@ export function isDefaultHomepageView(filters: HomepageFilters): boolean {
     !filters.series &&
     !filters.city &&
     !filters.decade &&
-    !filters.availability
+    !filters.availability &&
+    !filters.country
   )
+}
+
+/** Any list filter or a non-default sort. Interludes hide while this is true. */
+export function homepageFiltersActive(filters: HomepageFilters): boolean {
+  return !isDefaultHomepageView(filters)
 }
 
 function shuffleArtworks(artworks: Artwork[]): Artwork[] {
@@ -213,6 +225,12 @@ export async function getHomepageArtworks(
     )
   }
 
+  if (filters.country) {
+    artworks = artworks.filter(
+      (artwork) => countryForCity(artwork.artworkFields?.city ?? '') === filters.country
+    )
+  }
+
   if ((filters.sort ?? 'random') === 'random') {
     artworks = shuffleArtworks(artworks)
   }
@@ -342,3 +360,29 @@ export async function getHeroEligibleArtwork(locale: string): Promise<Artwork | 
   const index = Math.floor(Math.random() * eligibleDocs.length)
   return mapPayloadArtworkForList(eligibleDocs[index], normalizedLocale, baseUrl)
 }
+
+/** One shuffle per request, shared by the HTML render and the client payload. */
+export const loadHomepage = cache(async (locale: string, filters: HomepageFilters) => {
+  const filtersActive = homepageFiltersActive(filters)
+  const [heroArtwork, artworks, facets] = await Promise.all([
+    filtersActive ? Promise.resolve(null) : getHeroEligibleArtwork(locale),
+    getHomepageArtworks(
+      locale,
+      filtersActive ? filters : { ...filters, sort: 'recent' }
+    ),
+    getHomepageFacets(locale),
+  ])
+  const showHero = !filtersActive && heroArtwork != null
+  const ordered = filtersActive
+    ? artworks
+    : orderHomePaintings(artworks, showHero ? heroArtwork : null)
+
+  return {
+    heroArtwork,
+    artworks,
+    ordered,
+    facets,
+    filters,
+    filtersActive,
+  }
+})

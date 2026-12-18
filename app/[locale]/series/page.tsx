@@ -11,5 +11,5 @@ interface Props {
  */
 export default async function SeriesPage({ params }: Props) {
   const { locale } = await params
-  redirect({ href: '/paintings', locale })
+  redirect({ href: '/', locale })
 }

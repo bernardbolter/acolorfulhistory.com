@@ -47,7 +47,7 @@ export default async function HomeFunnels() {
           {t('homeFunnelBrowseBody')}
         </p>
         <p className="mt-4">
-          <Link href="/paintings" className="home-cta">
+          <Link href="/" className="home-cta">
             {t('homeFunnelBrowseLink')}
           </Link>
         </p>
