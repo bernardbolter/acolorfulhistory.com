@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link, routing, usePathname } from '@/i18n/routing'
 import { useHistory } from '@/providers/HistoryProvider'
 import { LEGAL_NAV_LINKS } from '@/lib/legalLinks'
+import { placesForCities } from '@/lib/places'
+import PlaceFlag from '@/components/UI/PlaceFlag'
 
 type NavPhase = 'closed' | 'open' | 'closing'
 
@@ -62,7 +64,7 @@ function pathOf(href: string) {
   return href.split('?')[0]
 }
 
-export default function Nav() {
+export default function Nav({ cities = [] }: { cities?: string[] }) {
   const [history, setHistory] = useHistory()
   const t = useTranslations()
   const locale = useLocale()
@@ -135,7 +137,9 @@ export default function Nav() {
   )
 
   const primaryStart = 2
-  const newsletterIndex = primaryStart + PRIMARY_LINKS.length
+  const places = placesForCities(cities)
+  const placesIndex = primaryStart + PRIMARY_LINKS.length
+  const newsletterIndex = placesIndex + (places.length > 0 ? 1 : 0)
   const languageIndex = newsletterIndex + (NEWSLETTER_URL ? 1 : 0)
   const legalIndex = languageIndex + 1
 
@@ -285,6 +289,37 @@ export default function Nav() {
               })}
             </ul>
 
+
+            {places.length > 0 ? (
+              <div
+                className={`nav-places ${itemMotionClass}`}
+                style={itemStyle(placesIndex)}
+              >
+                {places.map((place) => (
+                  <span key={place.country} className="nav-places-group">
+                    <Link
+                      href={`/?country=${place.country}`}
+                      onClick={closeMenu}
+                      aria-label={place.country.toUpperCase()}
+                    >
+                      <PlaceFlag country={place.country} />
+                    </Link>
+                    {place.cities.map((city, cityIndex) => (
+                      <span key={city}>
+                        {cityIndex > 0 ? ', ' : null}
+                        <Link
+                          href={`/?city=${encodeURIComponent(city)}`}
+                          onClick={closeMenu}
+                        >
+                          {city}
+                        </Link>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
             <div className="mt-auto pt-10">
               {NEWSLETTER_URL ? (
                 <div
@@ -304,7 +339,7 @@ export default function Nav() {
               ) : null}
               <div className="nav-bottom-rule" aria-hidden="true" />
               <ul
-                className={`nav-language-list mt-3 text-[0.8125rem] font-normal leading-snug ${itemMotionClass}`}
+                className={`nav-language-list mt-3 text-[0.9375rem] font-normal leading-snug ${itemMotionClass}`}
                 style={itemStyle(languageIndex)}
               >
                 {routing.locales.map((code) => {
