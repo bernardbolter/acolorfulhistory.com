@@ -97,6 +97,10 @@ export default function ListRevealRoot({
   )
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-reveal-ready', '1')
+  }, [])
+
+  useEffect(() => {
     if (!enabled || prefersReducedMotion()) return
 
     const observer = new IntersectionObserver(

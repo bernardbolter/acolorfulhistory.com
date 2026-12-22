@@ -101,7 +101,7 @@ export default async function HomePageShell({
         <>
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){try{if(document.querySelector('[data-reveals="off"]'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-reveal-arm','1')}catch(e){}})();`,
+              __html: `(function(){try{if(document.querySelector('[data-reveals="off"]'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-reveal-arm','1');setTimeout(function(){try{if(!document.documentElement.hasAttribute('data-reveal-ready'))document.documentElement.removeAttribute('data-reveal-arm')}catch(e){}},4000)}catch(e){}})();`,
             }}
           />
           <ListRevealRoot revealsEnabled={!filtersActive}>
