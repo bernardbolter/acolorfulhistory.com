@@ -52,18 +52,23 @@ export function listCardTitle(artwork: Artwork): string {
 }
 
 function channel(hex: string, index: number): number {
-  return parseInt(hex.slice(index, index + 2), 16)
+  return parseInt(hex.slice(index, index + 2), 16) / 255
 }
 
+/** WCAG 2 relative luminance: linearize each sRGB channel, then weight. */
 function luminance(hex: string): number {
+  const linear = (value: number) =>
+    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
   return (
-    0.3 * channel(hex, 1) + 0.59 * channel(hex, 3) + 0.11 * channel(hex, 5)
+    0.2126 * linear(channel(hex, 1)) +
+    0.7152 * linear(channel(hex, 3)) +
+    0.0722 * linear(channel(hex, 5))
   )
 }
 
 function contrastRatio(a: string, b: string): number {
-  const l1 = luminance(a) / 255
-  const l2 = luminance(b) / 255
+  const l1 = luminance(a)
+  const l2 = luminance(b)
   const lighter = Math.max(l1, l2)
   const darker = Math.min(l1, l2)
   return (lighter + 0.05) / (darker + 0.05)
