@@ -1,3 +1,4 @@
+import { getArtworkBySlug } from '@/lib/data'
 import { payloadFindDocs } from '@/lib/payload'
 import { mapPayloadArtworkForList } from '@/lib/mappers/artworkFromPayload'
 import { getPayloadConfig } from '@/lib/payload'
@@ -98,14 +99,6 @@ export async function getStereoAdvertPanels(
   return completeSet(positioned, locale)
 }
 
-const FRAME_HINTS = [
-  /powell/i,
-  /cliff-house-1863|cliff house 1863/i,
-  /kottbusser|kotbusser|görlitzer|gorlitzer/i,
-  /reichstag/i,
-  /brandenburger|brandenburg/i,
-]
-
 function imageOf(artwork: Artwork): string {
   return (
     artwork.primaryImageUrl ||
@@ -114,29 +107,32 @@ function imageOf(artwork: Artwork): string {
   )
 }
 
-/** Five real paintings for the Small Histories frames, until the photograph exists. */
-export function pickSmallHistoryFrames(artworks: Artwork[]): StereoPanel[] {
-  const withImage = artworks.filter((artwork) => imageOf(artwork))
-  const picked: Artwork[] = []
-  for (const hint of FRAME_HINTS) {
-    const match = withImage.find(
-      (artwork) =>
-        !picked.includes(artwork) &&
-        (hint.test(artwork.slug) || hint.test(artwork.title))
-    )
-    if (match) picked.push(match)
-  }
-  for (const artwork of withImage) {
-    if (picked.length >= 5) break
-    if (!picked.includes(artwork)) picked.push(artwork)
-  }
-  return picked.slice(0, 5).map((artwork) => ({
-    slug: artwork.slug,
-    title: artwork.title,
-    src: imageOf(artwork),
-    aspectRatio:
-      typeof artwork.aspectRatio === 'number' && artwork.aspectRatio > 0
-        ? artwork.aspectRatio
-        : 1,
-  }))
+const SMALL_HISTORY_FRAME_SLUGS = [
+  'powell-street-1895',
+  'cliff-house-1863',
+  'kotbusser-tor-2018',
+  'reichstag-2020',
+  'brandenburger-tor-1899',
+] as const
+
+/** Five named paintings for the Small Histories frames, until the photograph exists. */
+export async function getSmallHistoryFrames(
+  locale: string
+): Promise<StereoPanel[]> {
+  const artworks = await Promise.all(
+    SMALL_HISTORY_FRAME_SLUGS.map((slug) => getArtworkBySlug(slug, locale))
+  )
+  return artworks.flatMap((artwork) => {
+    if (!artwork) return []
+    const src = imageOf(artwork)
+    if (!src) return []
+    return [
+      {
+        slug: artwork.slug,
+        title: artwork.title,
+        src,
+        aspectRatio: 1,
+      },
+    ]
+  })
 }

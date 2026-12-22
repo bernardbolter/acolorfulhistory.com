@@ -44,7 +44,7 @@ export default function AdvertStereoCard({ panels }: { panels: StereoPanel[] }) 
       tabIndex={0}
     >
       <span className="advert-stereo-side advert-stereo-side--start">
-        {t('aColorfulHistory')}
+        {t('advertStereoHistory')}
       </span>
       <span className="advert-stereo-side advert-stereo-side--end">
         {t('advertStereoPlace')}

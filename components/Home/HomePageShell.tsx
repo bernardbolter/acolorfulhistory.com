@@ -9,8 +9,8 @@ import ListCard from '@/components/Home/ListCard'
 import { HOME_INTERLUDES, type HomeListSlot } from '@/lib/homeInterludes'
 import { getPaintingAccent } from '@/lib/paintingAccents'
 import {
+  getSmallHistoryFrames,
   getStereoAdvertPanels,
-  pickSmallHistoryFrames,
 } from '@/lib/stereoAdvert'
 import type { HomepageFacets, HomepageFilters } from '@/lib/homepageArtworks'
 import type { Artwork } from '@/types/artwork'
@@ -28,7 +28,6 @@ interface HomePageShellProps {
 
 export default async function HomePageShell({
   heroArtwork,
-  artworks,
   ordered,
   facets,
   filters,
@@ -38,7 +37,7 @@ export default async function HomePageShell({
   const locale = await getLocale()
   const showHero = !filtersActive && heroArtwork != null
   const stereoPanels = filtersActive ? null : await getStereoAdvertPanels(locale)
-  const printFrames = filtersActive ? [] : pickSmallHistoryFrames(artworks)
+  const printFrames = filtersActive ? [] : await getSmallHistoryFrames(locale)
 
   const slots: HomeListSlot[] = []
   const nodes: ReactNode[] = []

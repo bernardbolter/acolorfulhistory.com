@@ -18,10 +18,7 @@ export default async function AdvertSmallHistories({
         <ul className="advert-prints-frames">
           {frames.map((frame) => (
             <li key={frame.slug} className="advert-prints-frame">
-              <span
-                className="advert-prints-picture"
-                style={{ aspectRatio: `${frame.aspectRatio} / 1` }}
-              >
+              <span className="advert-prints-picture">
                 <Image
                   src={frame.src}
                   alt={frame.title}
