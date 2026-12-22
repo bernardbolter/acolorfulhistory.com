@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour studies for A Colorful History</title>
+<meta name="claude:search" content="Clickable sketch of an artist's website on a light grey ground. A vertical strip of colour crosses each painting and turns it from black and white to colour, sections look like reworked adverts from 1900 to 1920, and opening a page fills the screen with one colour that hides a letter of the logo. A switch bar turns each idea on and off.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Limelight&family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1A1A1A;--soft:#565656;--char:#3A3F4A;--white:#F4F2EE;--tint:#EDEDED}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--tint);color:var(--ink);font:17px/1.6 'Barlow Semi Condensed',Arial Narrow,sans-serif;overflow-x:clip;padding-bottom:64px;transition:background-color 1.2s}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.02em}
+p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#logo{position:fixed;z-index:60;top:22px;left:22px;width:236px;height:44px;display:flex;align-items:center;transition:left .5s ease-in-out,opacity .2s}
+svg.lg{width:100%;display:block;overflow:visible}
+.hist{fill:var(--char);fill-opacity:.75}.pale .hist{fill:var(--white);fill-opacity:.95}
+.full #logo,.full #burger{opacity:0}
+#burger{position:fixed;z-index:60;top:22px;right:22px;width:44px;height:44px}
+#burger i{position:absolute;right:8px;height:2px;background:var(--ink);transition:.25s}
+#burger i:nth-child(1){top:12px;width:26px}#burger i:nth-child(2){top:18px;width:19px}#burger i:nth-child(3){top:24px;width:26px}#burger i:nth-child(4){top:30px;width:19px}
+.open #burger i:nth-child(1){top:21px;transform:rotate(45deg)}.open #burger i:nth-child(3){top:21px;transform:rotate(-45deg)}.open #burger i:nth-child(even){opacity:0}
+#panel{position:fixed;z-index:50;top:0;right:0;width:330px;height:100%;background:#F8F8F8;padding:104px 34px 90px;transform:translateX(100%);visibility:hidden;transition:transform .5s ease-in-out,visibility 0s .5s;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.open #panel{transform:none;visibility:visible;transition:transform .5s ease-in-out}
+.open #logo{left:calc(100% - 298px)}
+#panel button{font-size:27px;font-weight:500;line-height:1.2;padding:9px 0;display:flex;align-items:center}
+#panel button::before{content:'';width:0;height:22px;background:var(--c);transition:width .25s,margin .25s}
+#panel button:hover::before,#panel button:focus::before{width:22px;margin-right:12px}
+#wash{position:fixed;inset:0;z-index:70;visibility:hidden;display:grid;place-items:center}
+#wash div{width:min(78vw,620px);opacity:0;transition:opacity .2s}.full #wash div{opacity:1}
+@media(max-width:420px){#logo{width:210px}#panel{width:100%}.open #logo{left:34px}}
+</style>
+<button id="logo" aria-label="A Colorful History, back to the paintings"></button>
+<button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
+<nav id="panel" aria-label="Site menu"></nav>
+
+<style>
+.work{max-width:1040px;margin:auto;padding:130px 22px 130px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;align-items:end}
+.pic{position:relative;display:block;width:100%}
+.pic img{display:block;width:100%}
+.pic.tall{max-width:430px;justify-self:end}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .5s .1s}
+.pic.done svg{opacity:0}.pic.now svg{transition:none}
+.raw{fill:var(--white);stroke:var(--white);stroke-width:1}
+.fld{transform:translate(var(--x),var(--y));transition:transform 1.15s cubic-bezier(.65,0,.2,1) var(--d)}
+.in .fld{transform:none}.now .fld{transition:none}
+.old{position:absolute;inset:0;background:var(--white);clip-path:inset(0 0 0 100%)}
+.old img{height:100%;filter:grayscale(1) contrast(.92) brightness(1.08)}
+.strip{position:absolute;left:0;top:0;height:100%;width:10px;pointer-events:none}
+.strip{transition:opacity .55s}.gone .strip{opacity:0}
+.txt{position:relative;z-index:1;padding:190px 0 0 26px;transition:transform .7s cubic-bezier(.5,0,.15,1)}
+.txt svg{position:absolute;z-index:-1;left:0;bottom:-22px;width:100%;height:calc(100% - 20px);overflow:visible}
+.txt polygon{fill:#0000001a;transition:fill 1.5s .15s}
+.lit .txt polygon{fill:var(--c);transition:none}
+.noshape .txt svg{display:none}.noshape .txt{padding:0}
+@media(min-width:641px){.wait .txt{transform:translateX(24px)}}
+.pic input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.pic input::-webkit-slider-thumb{width:44px;height:100%}
+.pic:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:16px}
+.work h1{font-size:clamp(34px,5vw,46px)}.work h2{font-size:34px}
+.work p{margin-top:10px}
+.yr{display:inline-block;padding:3px 9px 2px;margin-top:12px;font-weight:600;font-size:19px;line-height:1.3}
+.big .txt{padding-top:0}
+.lk{margin-top:18px;font-weight:600;padding:8px 0 4px;border-bottom:5px solid var(--c)}
+@media(max-width:640px){.work{grid-template-columns:minmax(0,1fr);gap:30px;padding:110px 22px 90px}.txt{padding-bottom:0}.pic.tall{justify-self:start}}
+</style>
+<style>
+.ad{max-width:940px;margin:20px auto 40px;padding:0 22px}
+.ad>div{position:relative}
+.ad button{display:inline-block;font-weight:700;padding:12px 22px;min-height:44px}
+/* newspaper notice, about 1900 */
+.notice{background:#F7F6F1;border:7px solid #1a1a1a;outline:1.5px solid #1a1a1a;outline-offset:-14px;padding:42px clamp(24px,6vw,64px) 40px;text-align:center;font:19px/1.4 'Old Standard TT',Georgia,serif;isolation:isolate}
+.notice i{font-size:22px}
+.notice h2{font:400 clamp(40px,8.6vw,92px)/.95 'Abril Fatface','Old Standard TT',Georgia,serif;letter-spacing:0;margin:8px 0 6px}
+.notice h2+p{font-weight:700;font-size:clamp(21px,3.2vw,29px);line-height:1.2}
+.cut{position:relative;margin:24px 0 22px;border-block:3px double #1a1a1a;padding:8px 0}
+.cut img{display:block;width:100%}
+.cut::before{content:'';position:absolute;z-index:-1;right:0;top:35%;bottom:26%;width:25%;background:#E8C15A;transition:width 1s cubic-bezier(.6,0,.2,1)}
+.notice:hover .cut::before{width:58%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;line-height:1.3}
+.three>div{padding:0 16px}.three>div+div{border-inline-start:1px solid #1a1a1a}
+.three b{display:block;font:400 25px/1.2 'Abril Fatface',Georgia,serif}
+.rate{max-width:430px;margin:26px auto 22px;font-size:21px}
+.rate div{display:flex;align-items:baseline}.rate div::before{content:'';order:1;flex:1;border-bottom:2px dotted #1a1a1a;margin:0 8px}.rate b{order:2}
+.notice button{background:#1a1a1a;color:#F7F6F1;font:700 21px/1.2 'Old Standard TT',Georgia,serif}
+/* photograph of five framed prints, headline set on the wall */
+.wall{background:#D9D6CF}
+.shot{padding:clamp(24px,5vw,50px) clamp(16px,4vw,44px) 0;overflow:hidden}
+.shot h2{font-size:clamp(42px,9.6vw,102px);line-height:.95;text-align:center}
+.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1.8vw,20px);margin-top:clamp(26px,5vw,50px)}
+.row5 span{background:#fff;border:clamp(3px,.7vw,7px) solid #1a1a1a;padding:14%;box-shadow:3px 5px 7px #0003}
+.row5 img{display:block;width:100%}
+.shelf{height:12px;background:#5d4a3a;margin:clamp(34px,6vw,64px) -44px 0}
+.shot small{display:block;text-align:center;font-size:14px;padding:12px 0 14px}
+.offer{background:#1a1a1a;color:#F7F6F1;display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding:20px clamp(18px,4vw,44px)}
+.offer p{font:21px/1.3 'Old Standard TT',Georgia,serif}
+.offer button{background:#E8C15A;color:#1a1a1a;font-size:19px}
+/* stereo card */
+.stereo{background:#C4907A;border-radius:16px;padding:26px 58px 24px}
+.stereo .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stereo img{display:block;width:100%;aspect-ratio:.82;object-fit:cover;border-radius:48% 48% 0 0/24% 24% 0 0}
+.stereo img{filter:grayscale(1);transition:filter .7s}.stereo:hover img,.stereo:focus-within img{filter:none}
+.stereo s{position:absolute;text-decoration:none;font:15px/1 'Old Standard TT',Georgia,serif;writing-mode:vertical-rl;top:50%;transform:translateY(-50%)}
+.stereo s:first-of-type{left:22px;transform:translateY(-50%) rotate(180deg)}.stereo s:last-of-type{right:22px}
+.stereo .cap{display:flex;justify-content:space-between;gap:12px 28px;align-items:end;flex-wrap:wrap;margin-top:18px}
+.stereo h2{font-size:clamp(28px,4.4vw,42px)}
+.stereo p{font:italic 19px/1.35 'Old Standard TT',Georgia,serif;max-width:46ch;margin-top:6px}
+.stereo button{border:2px solid #1a1a1a}
+@media(max-width:640px){.three{grid-template-columns:minmax(0,1fr);gap:14px}.three>div+div{border:0}.row5{grid-template-columns:repeat(6,minmax(0,1fr))}.row5 span{grid-column:span 2}.row5 span:nth-child(4){grid-column:2/span 2}.stereo{padding:18px 14px}.stereo s{display:none}}
+</style>
+<main id="home"></main>
+
+<style>
+#hist{position:relative;overflow:hidden}
+#hist .t{max-width:1040px;margin:auto;padding:90px 22px 150px}
+#hist h2{font-size:clamp(34px,5vw,46px)}#hist p{max-width:44ch;margin-top:16px;font-size:19px}
+#hist svg{position:absolute;right:0;bottom:0;height:100%;width:42%;overflow:visible}
+#sub{min-height:90vh;padding:180px 22px;max-width:1040px;margin:auto}
+#sub h1{font-size:clamp(40px,7vw,68px)}#sub p{max-width:50ch;margin-top:18px;font-size:19px}
+@media(max-width:640px){#hist .t{padding-bottom:260px}#hist svg{height:220px;width:75%}}
+</style>
+<main id="detail" hidden></main>
+<main id="sub" hidden></main>
+<div id="wash" aria-hidden="true"></div>
+
+<style>
+#bar{position:fixed;z-index:80;bottom:0;left:0;right:0;background:#1f2126;color:#fff;display:flex;gap:4px 20px;padding:8px 18px;align-items:center;overflow-x:auto;font-size:15px}
+#bar>*{flex:none;min-height:44px;white-space:nowrap}
+#bar label{display:flex;gap:7px;align-items:center;cursor:pointer}
+#bar input{width:18px;height:18px;accent-color:#E8C15A}
+#bar button{background:#fff;color:#1f2126;padding:0 14px;font-weight:600}
+#bar :focus-visible{outline-color:#fff}
+</style>
+<div id="bar" role="group" aria-label="Ideas to switch on and off"><button id="again">Paint again</button></div>
+
+<script src="fields.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body;
+const G={
+A:'M16.8047 24.293H10.1953L9.86133 21.2871H6.92578L6.5918 24.293H0L4.79883 0.298828H12.0059L16.8047 24.293ZM9.38672 16.7871L8.40234 7.78711L7.41797 16.7871H9.38672Z',
+C:'M54.3262 16.4355C53.459 19.002 52.0352 20.9941 50.0547 22.4121C48.0742 23.8301 45.7481 24.5391 43.0762 24.5391C39.7363 24.5391 36.9004 23.3438 34.5684 20.9531C32.2363 18.5508 31.0703 15.6621 31.0703 12.2871C31.0703 8.92381 32.2363 6.04103 34.5684 3.63867C36.9004 1.21288 39.7363 0 43.0762 0C45.7598 0 48.0976 0.720696 50.0898 2.16211C52.0703 3.58009 53.4824 5.57811 54.3262 8.15625L48.8945 10.8809C48.625 9.42773 47.957 8.25 46.8906 7.34766C45.8125 6.44531 44.541 5.99414 43.0762 5.99414C41.3769 5.99414 39.9473 6.62109 38.7871 7.875C37.6387 9.12891 37.0645 10.5996 37.0645 12.2871C37.0645 13.9863 37.6387 15.4629 38.7871 16.7168C39.9473 17.9707 41.3769 18.5977 43.0762 18.5977C44.541 18.5977 45.8125 18.1406 46.8906 17.2266C47.957 16.3125 48.625 15.1406 48.8945 13.7109L54.3262 16.4355Z',
+O:'M79.7617 12.2871C79.7617 15.6621 78.5957 18.5508 76.2637 20.9531C73.9433 23.3438 71.1133 24.5391 67.7734 24.5391C64.4336 24.5391 61.5977 23.3438 59.2656 20.9531C56.9336 18.5508 55.7676 15.6621 55.7676 12.2871C55.7676 8.92381 56.9336 6.04103 59.2656 3.63867C61.5977 1.21288 64.4336 0 67.7734 0C71.1133 0 73.9433 1.21288 76.2637 3.63867C78.5957 6.04103 79.7617 8.92381 79.7617 12.2871ZM73.7676 12.2871C73.7676 10.5996 73.1875 9.12891 72.0273 7.875C70.8672 6.62109 69.4492 5.99414 67.7734 5.99414C66.0859 5.99414 64.6621 6.62109 63.502 7.875C62.3418 9.12891 61.7617 10.5996 61.7617 12.2871C61.7617 13.9981 62.3418 15.4746 63.502 16.7168C64.6621 17.9707 66.0859 18.5977 67.7734 18.5977C69.4492 18.5977 70.8672 17.9707 72.0273 16.7168C73.1875 15.4746 73.7676 13.9981 73.7676 12.2871Z',
+L:'M93.6836 24.293H81.6953V0.298828H87.6895V18.2988H93.6836V24.293Z',
+R:'M134.271 24.293H128.26L126.766 15.293V24.293H120.771V0.298828H126.766C128.828 0.298828 130.592 1.0371 132.057 2.51367C133.533 3.97852 134.271 5.73632 134.271 7.78711C134.271 10.2598 133.258 12.2637 131.23 13.7988L134.271 24.293ZM128.26 7.78711C128.26 7.58789 128.219 7.39746 128.137 7.21582C128.055 7.03418 127.946 6.87598 127.812 6.74121C127.677 6.60644 127.519 6.49805 127.337 6.41602C127.155 6.33398 126.965 6.29297 126.766 6.29297V9.29883C126.965 9.29883 127.155 9.25781 127.337 9.17578C127.519 9.09375 127.677 8.98242 127.812 8.8418C127.946 8.70117 128.055 8.54004 128.137 8.3584C128.219 8.17676 128.26 7.98633 128.26 7.78711Z',
+F:'M148.264 9.29883L142.27 15.293V24.293H136.275V0.298828H148.264V6.29297H142.27V9.29883H148.264Z',
+U:'M163.223 17.543C163.223 19.4531 162.572 21.0996 161.271 22.4824C159.971 23.8535 158.371 24.5391 156.473 24.5391C154.574 24.5391 152.975 23.8535 151.674 22.4824C150.373 21.0996 149.723 19.4531 149.723 17.543V0.298828H155.717V17.543C155.717 18.0469 155.969 18.2988 156.473 18.2988C156.965 18.2988 157.211 18.0469 157.211 17.543V0.298828H163.223V17.543Z',
+H:'M204.939 24.293H198.928V15.293H197.434V24.293H191.439V0.298828H197.434V9.29883H198.928V0.298828H204.939V24.293Z',
+I:'M213.184 24.293H207.189V0.298828H213.184V24.293Z',
+S:'M225.031 0.263672L224.064 5.60742C223.854 5.52539 223.572 5.48438 223.221 5.48438C222.939 5.48438 222.673 5.53418 222.421 5.63379C222.169 5.7334 221.946 5.86816 221.753 6.03809C221.56 6.20801 221.407 6.41308 221.296 6.65332C221.185 6.89356 221.129 7.1543 221.129 7.43555C221.129 8.2793 221.768 9.77929 223.045 11.9355C224.322 14.0918 224.961 15.9023 224.961 17.3672C224.961 19.4883 224.205 21.2168 222.693 22.5527C221.193 23.877 219.371 24.5391 217.227 24.5391C216.594 24.5391 215.902 24.457 215.152 24.293L216.049 18.9492C216.26 19.0313 216.541 19.0723 216.893 19.0723C217.455 19.0723 217.947 18.8965 218.369 18.5449C218.803 18.1816 219.02 17.7305 219.02 17.1914C219.02 16.5234 218.375 15.0879 217.086 12.8848C215.797 10.6816 215.152 8.8418 215.152 7.36523C215.152 5.20897 215.891 3.44532 217.367 2.07422C218.855 0.691399 220.689 0 222.869 0C223.607 0 224.328 0.0878897 225.031 0.263672Z',
+T:'M239.99 6.29297H236.229V24.293H230.234V6.29297H226.49V0.298828H239.99V6.29297Z',
+Y:'M297.734 0.298828L289.631 24.293H283.637L286.783 15.8027L281.58 0.298828H288.137L289.631 9.29883L291.125 0.298828H297.734Z'};
+const C={gold:'#E8C15A',amber:'#B8742A',terra:'#D4785A',salmon:'#C4907A',green:'#8BAF62',forest:'#2A4A28',sky:'#A8D6E8',vivid:'#4AAED4',gate:'#2A1545'};
+const lum=c=>[1,3,5].reduce((s,i,k)=>s+[.3,.59,.11][k]*parseInt(c.slice(i,i+2),16),0);
+const inkOn=c=>lum(c)<115?'#F4F2EE':'#1A1A1A';
+const g=(k,x,a)=>`<path d="${G[k]}" transform="translate(${x})" ${a}/>`;
+const logo='<svg class="lg" viewBox="0 0 298 25" aria-hidden="true">'+
+ [['A',0,C.gold],['C',0,C.amber],['O',0,C.terra],['L',0,C.salmon],['O',39.0762,C.green],['R',0,C.forest],['F',0,C.sky],['U',0,C.vivid],['L',83.7247,C.gate]].map(([k,x,c])=>g(k,x,`fill="${c}" data-l="${c}"`)).join('')+
+ [['H',0],['I',0],['S',0],['T',0],['O',185.6644],['R',146.588],['Y',0]].map(([k,x])=>g(k,x,'class="hist"')).join('')+'</svg>';
+$('#logo').innerHTML=logo;$('#wash').innerHTML=`<div>${logo}</div>`;
+
+const W=[
+ {t:'Powell Street',y:1895,f:'PowellSTreet1895_web',a:3,s:3,c:C.gold},
+ {t:'Kotbusser Tor',y:2018,f:'kotbussertor2018',a:1,s:0,c:C.gate},
+ {t:'Brandenburger Tor',y:1899,f:'brandenburgertor1899',a:3,s:4,c:C.amber},
+ {t:'Cliff House',y:1863,f:'cliffhouse1863',a:0,s:0,c:C.amber},
+ {t:'Berlin Wall',y:1961,f:'BerlinWall1961_web',a:4,s:6,c:C.terra,tall:1}].map(w=>({...w,src:w.f,...FIELDS[w.f]}));
+const pages={shop:['Small Histories',C.gold],com:['Commissions',C.terra],mop:['Mediums of Perception',C.vivid],about:['About',C.green]};
+const poly=(p,r)=>p.map(([x,y])=>`${x},${(y/r).toFixed(2)}`).join(' ');
+function pic(w,i,big){
+ const vb=`0 0 100 ${(100/w.r).toFixed(2)}`;
+ const f=w.f;
+ const fl=f.map((q,k)=>{const s=k===0?'t':q.s,n=k===0?-16:18+(k*7)%15;
+  const x=s==='l'?-n:s==='r'?5+k%4:0,y=s==='t'?(k===0?n:-n):s==='b'?n:0;
+  return `<polygon class="fld" style="--x:${x}px;--y:${y}px;--d:${k*.11}s" points="${poly(q.p,w.r)}" fill="${q.c}" stroke="${q.c}" stroke-width=".3"/>`}).join('');
+ const raw=f.map(q=>`<polygon class="raw" points="${poly(q.p,w.r)}"/>`).join('');
+ const tag=big?'div':'button',im=`<img src="img/${w.src}.jpg" alt="`;
+ return `<${tag} class="pic done in ${w.tall?'tall':''}" style="aspect-ratio:${w.r}" data-m="${i===0&&!big?'hero':'strip'}" ${big?'':`data-w="${i}" aria-label="Open ${w.t} ${w.y}"`}>${im}${w.t} ${w.y}, painting by Bernard Bolter"><span class="old" aria-hidden="true">${im}"></span>${i===0&&!big?`<svg viewBox="${vb}" aria-hidden="true">${raw}${fl}</svg>`:''}<canvas class="strip" width="1" height="600" aria-hidden="true"></canvas>${big?'<input type="range" min="0" max="1000" value="1000" aria-label="Slide between the photograph and the painting">':''}</${tag}>`}
+const acc=w=>w.f[w.a].c;
+const shape=w=>{const q=w.f[w.s],X=q.h.map(v=>v[0]),Y=q.h.map(v=>v[1]/w.r),x=Math.min(...X),y=Math.min(...Y);
+ return `<svg viewBox="${x} ${y} ${Math.max(...X)-x} ${Math.max(...Y)-y}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${poly(q.h,w.r)}" style="--c:${q.c}"/></svg>`};
+const work=(w,i,big)=>`<article class="work ${big?'big':''}" data-t="${acc(w)}">${pic(w,i,big)}<div class="txt">${big?'':shape(w)}<h${big?1:2}>${w.t}</h${big?1:2}><span class="yr" style="background:${acc(w)};color:${inkOn(acc(w))}">${w.y}</span><p>Acrylic and photo transfer on canvas</p></div></article>`;
+const ads={
+com:`<section class="ad" data-t=""><div class="notice"><i>To anyone with an old photograph</i><h2>Have it painted</h2><p>by Bernard Bolter, Berlin and San Francisco</p><div class="cut"><img src="img/cut.png" alt="Powell Street in 1895, printed in black dots with one painted field"></div><div class="three"><div><b>Yours</b>Send a photograph of your own.</div><div><b>Found</b>Name the place. I look for the photograph.</div><div><b>Taken</b>I go and take it, in San Francisco or Berlin.</div></div><div class="rate"><div>50 × 50 cm<b>€500</b></div><div>50 × 100 cm<b>€700</b></div><div>80 × 80 cm<b>€800</b></div></div><button data-go="com">Enquire within</button></div></section>`,
+shop:`<section class="ad" data-t=""><div class="wall"><div class="shot"><h2>Small Histories</h2><div class="row5">${['PowellSTreet1895_web','cliffhouse1863','kotbussertor2018','reichstag2020_web','brandenburgertor1899'].map(f=>`<span><img src="img/${f}.jpg" alt=""></span>`).join('')}</div><div class="shelf"></div><small>Drawn stand-in for your photograph</small></div><div class="offer"><p>Five prints of your choosing. €35, post paid.</p><button data-go="shop">Choose your five</button></div></div></section>`,
+mop:`<section class="ad" data-t=""><div class="stereo"><s>A Colorful History</s><s>Berlin</s><div class="two"><img src="img/st1.jpg" alt="The Brandenburg Gate in 1899"><img src="img/st2.jpg" alt="The Brandenburg Gate in 1961"><img src="img/st3.jpg" alt="The Reichstag in 2020"></div><div class="cap"><div><h2>Mediums of Perception</h2><p>One building, seen by three kinds of picture. Sample: three other paintings stand in for the triptych.</p></div><button data-go="mop">Look closer</button></div></div></section>`};
+$('#home').innerHTML=work(W[0],0)+work(W[1],1)+ads.shop+work(W[2],2)+work(W[3],3)+ads.com+work(W[4],4)+ads.mop;
+
+const on={};
+for(const [k,l] of [['paint','Reveals'],['shape','Colour shape behind the text'],['tint','Shifting grey'],['full','Full colour moment']]){on[k]=true;$('#bar').insertAdjacentHTML('beforeend',`<label><input type="checkbox" id="i-${k}" ${on[k]?'checked':''}>${l}</label>`);$('#i-'+k).onchange=e=>{on[k]=e.target.checked;B.classList.toggle('noshape',!on.shape);if(k==='paint')reset();tint()}}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function at(p,x,wd=10){ // x: 0 to 1 across the painting, above 1 it steps out to the side
+ const w=p.clientWidth,s=p.querySelector('.strip'),m=p.querySelector('img'),px=x*w;
+ p.querySelector('.old').style.clipPath=`inset(0 0 0 ${Math.min(100,x*100)}%)`;
+ s.style.width=wd+'px';s.style.boxShadow=x<1&&x>0?'-7px 0 var(--white),7px 0 var(--white)':'';s.style.transform=`translateX(${px}px)`;
+ if(m.naturalWidth){const c=s.getContext('2d');c.drawImage(m,Math.min(m.naturalWidth-6,Math.max(4,x*m.naturalWidth)),0,1,m.naturalHeight,0,0,1,s.height)}
+}
+const side=p=>1+10/p.clientWidth;
+function rest(p){cancelAnimationFrame(p.f);p.f=0;p.classList.add('in','done');p.closest('.work').classList.remove('lit','wait');{const i=p.querySelector('input');p.classList.toggle('gone',!i||i.value>995)}p.querySelector('img').decode().catch(()=>{}).then(()=>{if(!p.f&&p.isConnected&&p.classList.contains('done')){const i=p.querySelector('input');at(p,i&&i.value<1000?i.value/1000:side(p))}})}
+function sweep(p){cancelAnimationFrame(p.f);p.querySelector('.strip').style.visibility='';p.classList.remove('gone');const T=1650,t0=performance.now(),e=t=>t<.5?2*t*t:1-(2-2*t)**2/2;
+ const f=n=>{const t=Math.min(1,(n-t0)/T),x=e(t)*side(p);at(p,x,x>1?10:10+14*Math.min(1,t*8)*Math.min(1,(1-x)*8+.01));if(t<1)p.f=requestAnimationFrame(f);else{p.f=0;p.t=setTimeout(()=>rest(p),260)}};p.closest('.work').classList.remove('lit');p.f=requestAnimationFrame(f)}
+function land(p){if(p.dataset.m==='strip')return p.querySelector('img').decode().catch(()=>{}).then(()=>sweep(p));
+ p.classList.remove('now');p.classList.add('in');p.closest('.work').classList.remove('lit');clearTimeout(p.t);p.t=setTimeout(()=>rest(p),1300+p.querySelectorAll('.fld').length*110)}
+function lift(p){clearTimeout(p.t);cancelAnimationFrame(p.f);p.closest('.work').classList.add('lit');if(p.dataset.m==='strip')p.closest('.work').classList.add('wait');p.classList.add('gone');if(p.dataset.m==='strip'){p.classList.remove('done');at(p,0);p.querySelector('.strip').style.visibility='hidden'}else{p.classList.add('now');p.classList.remove('in','done');p.querySelector('.strip').style.visibility='hidden';p.offsetWidth}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.t=setTimeout(()=>land(e.target),350)}}),{threshold:.45});
+function reset(){for(const p of $$('.pic')){io.unobserve(p);if(on.paint&&!still){lift(p);io.observe(p)}else{clearTimeout(p.t);rest(p)}}}
+addEventListener('resize',()=>$$('.pic.done').forEach(rest));
+document.addEventListener('input',e=>{const p=e.target.closest('.pic');if(p){const v=e.target.value/1000;cancelAnimationFrame(p.f);p.classList.toggle('gone',v>.995);at(p,Math.min(v,1),20)}});
+$('#again').onclick=()=>{if(!on.paint)$('#i-paint').click();else reset()};
+
+function tint(){
+ let c='';if(on.tint){const m=innerHeight*.5;for(const a of $$('[data-t]')){const r=a.getBoundingClientRect();if(r.height&&r.top<m&&r.bottom>m)c=a.dataset.t}}
+ B.style.backgroundColor=c?`color-mix(in srgb,#EFEFEF 91%,${c})`:'#EDEDED'}
+addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);
+
+function show(id,h){for(const m of['home','detail','sub'])$('#'+m).hidden=m!==id;if(h)$('#'+id).innerHTML=h;scrollTo(0,0);if(id==='detail')$$('#detail .pic').forEach(rest);tint()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function dense(p){const n=48,L=p.map((a,i)=>{const b=p[(i+1)%p.length];return Math.hypot(b[0]-a[0],b[1]-a[1])}),T=L.reduce((a,b)=>a+b,0),o=[];let i=0,s=0;
+ for(let k=0;k<n;k++){const d=T*k/n;while(s+L[i]<d&&i<p.length-1)s+=L[i++];const a=p[i],b=p[(i+1)%p.length],u=L[i]?(d-s)/L[i]:0;o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}return o}
+const css=p=>'polygon('+p.map(q=>q.map(v=>v.toFixed(1)+'px').join(' ')).join(',')+')';
+function grown(p){const c=[0,1].map(i=>p.reduce((s,q)=>s+q[i],0)/p.length),R=1.35*Math.hypot(innerWidth,innerHeight)+Math.hypot(c[0]-innerWidth/2,c[1]-innerHeight/2);
+ return p.map(q=>{const x=q[0]-c[0],y=q[1]-c[1],l=Math.hypot(x,y)||1;return[c[0]+x/l*R,c[1]+y/l*R]})}
+const fieldAt=(el,w)=>{const r=el.getBoundingClientRect();return dense(w.f[w.a].h.map(([x,y])=>[r.left+x/100*r.width,r.top+y/100*r.height]))};
+const letterAt=c=>{const r=$(`#logo [data-l="${c}"]`).getBoundingClientRect(),i=r.width*.2;return dense([[r.left+i,r.top+i],[r.right-i,r.top+i],[r.right-i,r.bottom-i],[r.left+i,r.bottom-i]])};
+let busy=false;
+async function go(c0,c,from,swap,to){
+ if(busy)return;if(!on.full||still){menu(false);swap();return}
+ busy=true;const w=$('#wash');
+ try{
+  const a=from();w.style.visibility='visible';w.classList.toggle('pale',lum(c)<80);
+  const o={duration:680,easing:'cubic-bezier(.7,0,.5,1)',fill:'forwards'};
+  const A=w.animate([{clipPath:css(a),backgroundColor:c0},{clipPath:css(grown(a)),backgroundColor:c}],o);
+  await wait(560);B.classList.add('full');await A.finished;
+  B.classList.add('now');menu(false);swap();await wait(720);
+  const b=to?to():letterAt(c);
+  B.classList.remove('full');
+  const Z=w.animate([{clipPath:css(grown(b)),backgroundColor:c},{clipPath:css(b),backgroundColor:to?c0:c}],{...o,easing:'cubic-bezier(.5,0,.3,1)'});
+  await Z.finished;A.cancel();Z.cancel();
+ }finally{w.style.visibility='hidden';B.classList.remove('full');busy=false}
+}
+function menu(o){B.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)}
+$('#panel').innerHTML=[['home','Paintings',C.sky],...Object.entries(pages).map(([k,v])=>[k,...v])].map(([k,t,c])=>`<button data-go="${k}" style="--c:${c}">${t}</button>`).join('');
+$('#burger').onclick=()=>menu(!B.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const home=()=>go(C.sky,C.sky,()=>letterAt(C.sky),()=>{show('home');$$('#home .pic').forEach(p=>{clearTimeout(p.t);rest(p)})});
+$('#logo').onclick=home;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go]'),p=e.target.closest('[data-w]');
+ if(b){const k=b.dataset.go;if(k==='home')return home();const [t,c]=pages[k];go(c,c,()=>letterAt(c),()=>show('sub',`<h1>${t}</h1><p>Sample page. The colour grew out of its own letter in the logo and went back into it.</p>`))}
+ if(p){const w=W[p.dataset.w],q=w.f[w.a],xs=q.h.map(v=>v[0]),ys=q.h.map(v=>v[1]/w.r),x=Math.min(...xs),y=Math.min(...ys);
+  go(q.c,w.c,()=>fieldAt(p,w),()=>show('detail',work(w,0,1)+`<section id="hist" data-t="${q.c}"><svg viewBox="${x} ${y} ${Math.max(...xs)-x} ${Math.max(...ys)-y}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><polygon points="${poly(q.h,w.r)}" fill="${q.c}"/></svg><div class="t"><h2>The history</h2><p>Sample text. One shape cut from the painting sits at the side of the page, so each page has its own colour and form. Drag across the painting above to look back.</p><button class="lk" style="--c:${q.c}" data-go="home">Back to the paintings</button></div></section>`),()=>fieldAt($('#detail .pic'),w))}
+});
+tint();reset();
+}
+</script>
+</body>
+</html>
