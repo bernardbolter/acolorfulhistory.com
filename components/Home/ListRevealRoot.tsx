@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { REVEAL } from '@/lib/revealConfig'
 
-export type RevealPhase = 'done' | 'waiting' | 'playing'
+export type RevealPhase = 'done' | 'waiting' | 'playing' | 'settling'
 
 type RevealHandle = {
   slug: string

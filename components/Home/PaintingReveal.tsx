@@ -186,10 +186,14 @@ export default function PaintingReveal({
         drawStrip(Math.min(x, side), width, towardRight)
         if (t < 1) frameRef.current = requestAnimationFrame(tick)
         else {
-          root.classList.add('is-settling')
           timerRef.current = window.setTimeout(() => {
-            finish()
-          }, REVEAL.holdMs + REVEAL.stripFadeMs)
+            if (phaseRef.current === 'done') return
+            root.classList.add('is-settling')
+            setRevealPhase('settling')
+            timerRef.current = window.setTimeout(() => {
+              finish()
+            }, Math.max(REVEAL.stripFadeMs, REVEAL.textSlideMs))
+          }, REVEAL.holdMs)
         }
       }
       frameRef.current = requestAnimationFrame(tick)
@@ -218,7 +222,8 @@ export default function PaintingReveal({
     setRevealPhase('waiting')
   }, [reveal?.enabled, setRevealPhase, slug])
 
-  const armed = phase === 'waiting' || phase === 'playing'
+  const armed =
+    phase === 'waiting' || phase === 'playing' || phase === 'settling'
 
   useEffect(() => {
     const node = rootRef.current
@@ -226,16 +231,19 @@ export default function PaintingReveal({
     return reveal.register({ slug, node, play, finish })
   }, [reveal, slug, play, finish, armed])
 
-  const waiting = phase === 'waiting' || phase === 'playing'
+  const waiting =
+    phase === 'waiting' || phase === 'playing' || phase === 'settling'
 
   return (
     <div
       ref={rootRef}
       className={`painting-reveal${
-        phase === 'waiting' || phase === 'playing' ? ' is-armed' : ''
+        phase === 'waiting' || phase === 'playing' || phase === 'settling'
+          ? ' is-armed'
+          : ''
       }${phase === 'done' ? ' is-done' : ''}${
         phase === 'playing' ? ' is-playing' : ''
-      }`}
+      }${phase === 'settling' ? ' is-settling' : ''}`}
       data-reveal-slug={slug}
     >
       <div className="painting-reveal-colour">
