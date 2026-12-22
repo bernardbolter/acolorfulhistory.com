@@ -1915,13 +1915,14 @@ body {
 
 /* Boot only: before React mounts the black-and-white layer. */
 html[data-reveal-arm='1']
+  [data-reveals='on']
   .painting-reveal:not(.is-done):not(.is-armed)
   .painting-reveal-colour
   img {
   filter: grayscale(1) contrast(0.92) brightness(1.08);
 }
 
-html[data-reveal-arm='1'] .painting-reveal:not(.is-done) {
+html[data-reveal-arm='1'] [data-reveals='on'] .painting-reveal:not(.is-done) {
   background: var(--surface-warm-white);
 }
 

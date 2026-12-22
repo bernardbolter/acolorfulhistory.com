@@ -2,6 +2,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import { barlow, limelight, josefin, bodyFontClassName } from '@/lib/fonts'
+import { REVEAL_BOOT_SCRIPT } from '@/lib/revealBootScript'
 
 export const metadata: Metadata = {
   title: 'A Colorful History',
@@ -19,6 +20,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${barlow.variable} ${limelight.variable} ${josefin.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
+      </head>
       <body className={`${bodyFontClassName} antialiased`}>{children}</body>
     </html>
   )

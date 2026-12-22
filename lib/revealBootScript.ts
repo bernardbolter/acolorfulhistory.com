@@ -1,0 +1,7 @@
+/**
+ * Blocking boot for the list strip reveal. Runs in the document head, before
+ * the homepage paints. Arms only the homepage list. Paintings already played
+ * this visit stay in colour. If the reveal root never confirms, the arm drops
+ * after 4 seconds so a painting cannot stay grey.
+ */
+export const REVEAL_BOOT_SCRIPT = `(function(){try{var path=location.pathname.replace(/\\/$/,'')||'/';if(path!=='/'&&path!=='/en'&&path!=='/de')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-reveal-arm','1');var css='';for(var i=0;i<sessionStorage.length;i++){var key=sessionStorage.key(i);if(!key||key.indexOf('ach-strip:')!==0)continue;if(sessionStorage.getItem(key)!=='1')continue;var slug=key.slice(10).replace(/[^a-z0-9-]/gi,'');if(!slug)continue;css+='html[data-reveal-arm="1"] [data-reveals="on"] .painting-reveal[data-reveal-slug="'+slug+'"]:not(.is-armed) .painting-reveal-colour img{filter:none}';css+='html[data-reveal-arm="1"] [data-reveals="on"] .painting-reveal[data-reveal-slug="'+slug+'"]:not(.is-done){background:transparent}'}if(css){var style=document.createElement('style');style.setAttribute('data-reveal-played','1');style.appendChild(document.createTextNode(css));(document.head||document.documentElement).appendChild(style)}setTimeout(function(){try{if(!document.documentElement.hasAttribute('data-reveal-ready'))document.documentElement.removeAttribute('data-reveal-arm')}catch(e){}},4000)}catch(e){}})();`
