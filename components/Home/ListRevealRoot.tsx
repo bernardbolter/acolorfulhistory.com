@@ -112,14 +112,19 @@ export default function ListRevealRoot({
           if (!handle) continue
           if (entry.isIntersecting && entry.intersectionRatio >= REVEAL.inViewThreshold) {
             enqueue(slug)
-          } else if (playingRef.current === slug) {
-            handle.finish()
-          } else {
-            queueRef.current = queueRef.current.filter((queued) => queued !== slug)
+          } else if (
+            !entry.isIntersecting ||
+            entry.intersectionRatio <= REVEAL.outOfViewThreshold
+          ) {
+            if (playingRef.current === slug) {
+              handle.finish()
+            } else {
+              queueRef.current = queueRef.current.filter((queued) => queued !== slug)
+            }
           }
         }
       },
-      { threshold: REVEAL.inViewThreshold }
+      { threshold: [REVEAL.outOfViewThreshold, REVEAL.inViewThreshold] }
     )
     observerRef.current = observer
     handlesRef.current.forEach((handle) => observer.observe(handle.node))

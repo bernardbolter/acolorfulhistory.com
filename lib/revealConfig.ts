@@ -13,6 +13,7 @@ export const REVEAL = {
   stripGapPx: 7,
   stripOvershootPx: 10,
   inViewThreshold: 0.45,
+  outOfViewThreshold: 0,
   groundTintMs: 1200,
   groundTintAccentShare: 0.09,
   sessionKeyPrefix: 'ach-strip:',
