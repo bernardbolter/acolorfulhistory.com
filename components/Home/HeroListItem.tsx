@@ -22,6 +22,7 @@ import {
   listImageStyleVars,
   resolveListAspectRatio,
 } from '@/lib/listImageSizing'
+import type { PaintingAccent } from '@/lib/paintingAccents'
 import type { Artwork } from '@/types/artwork'
 
 /** Square composition frame after the viewport pull-back (Phase B). */
@@ -29,6 +30,7 @@ const COMPOSITION_VH = 0.72
 
 interface HeroListItemProps {
   artwork: Artwork
+  accent: PaintingAccent
 }
 
 function titleCaseCity(city: string): string {
@@ -72,7 +74,7 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export default function HeroListItem({ artwork }: HeroListItemProps) {
+export default function HeroListItem({ artwork, accent }: HeroListItemProps) {
   const t = useTranslations()
   const hero = resolveHeroAnimationPayload(artwork)
   const paintingUrl =
@@ -288,7 +290,7 @@ export default function HeroListItem({ artwork }: HeroListItemProps) {
   }, [canAnimate, artwork.slug, hero?.fields.fields.length, paintingUrl, killPlayTween])
 
   if (skipAnimation || !hero || !paintingUrl) {
-    return <ListCard artwork={artwork} isHeroSlot priority />
+    return <ListCard artwork={artwork} accent={accent} isHeroSlot priority />
   }
 
   return (
@@ -298,6 +300,8 @@ export default function HeroListItem({ artwork }: HeroListItemProps) {
         atEnd ? ' is-at-end' : ''
       }${ready ? ' is-ready' : ''}`}
       data-hero-slot="true"
+      data-accent={accent.accent}
+      data-page={accent.page}
     >
       <div
         ref={listAnchorRef}

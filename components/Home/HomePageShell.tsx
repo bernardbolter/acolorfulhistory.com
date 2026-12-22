@@ -6,6 +6,7 @@ import MopInterlude from '@/components/Home/Interludes/MopInterlude'
 import SmallHistoriesInterlude from '@/components/Home/Interludes/SmallHistoriesInterlude'
 import ListCard from '@/components/Home/ListCard'
 import { HOME_INTERLUDES, type HomeListSlot } from '@/lib/homeInterludes'
+import { getPaintingAccent } from '@/lib/paintingAccents'
 import {
   findMopArtwork,
   isPowellArtwork,
@@ -45,9 +46,17 @@ export default async function HomePageShell({
     slots.push({ kind: 'painting' })
     nodes.push(
       isHero && heroArtwork ? (
-        <HeroListItem key={`hero-${artwork.slug}`} artwork={heroArtwork} />
+        <HeroListItem
+          key={`hero-${artwork.slug}`}
+          artwork={heroArtwork}
+          accent={getPaintingAccent(heroArtwork.slug)}
+        />
       ) : (
-        <ListCard key={artwork.slug} artwork={artwork} />
+        <ListCard
+          key={artwork.slug}
+          artwork={artwork}
+          accent={getPaintingAccent(artwork.slug)}
+        />
       )
     )
 

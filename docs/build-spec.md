@@ -656,8 +656,9 @@ new surface:
   than boxes, rules and cards. Generous vertical rhythm.
 - **Dividers**: the fault line (2 px `#3A3F4A` over 1 px `#F0E8C0`) is the only
   decorative divider. Elsewhere, a hairline or nothing.
-- **Motion**: none on commerce surfaces. The hero is the site's one piece of motion
-  and it should stay that way.
+- **Motion**: none on commerce surfaces. The hero is no longer the site's only
+  motion; colour, strip reveal, adverts and the page transition are in
+  `docs/design-system.md` Section 21.
 - **Buttons and fields**: four commerce styles already exist — `.home-cta`,
   `.neighborhood-field`, `.neighborhood-submit`, `.triptych-add-to-cart`. **Reuse
   them. Do not invent a fifth.** If a new surface needs something genuinely new, add

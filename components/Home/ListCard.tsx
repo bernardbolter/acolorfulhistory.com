@@ -9,15 +9,17 @@ import {
   listImageStyleVars,
   resolveListAspectRatio,
 } from '@/lib/listImageSizing'
+import type { PaintingAccent } from '@/lib/paintingAccents'
 import type { Artwork } from '@/types/artwork'
 
 interface ListCardProps {
   artwork: Artwork
+  accent: PaintingAccent
   priority?: boolean
   isHeroSlot?: boolean
 }
 
-export default function ListCard({ artwork, priority, isHeroSlot }: ListCardProps) {
+export default function ListCard({ artwork, accent, priority, isHeroSlot }: ListCardProps) {
   const imageUrl =
     artwork.primaryImageUrl || artwork.artworkFields.artworkImage?.mediaItemUrl
   const aspectRatio = resolveListAspectRatio(artwork.aspectRatio)
@@ -28,6 +30,8 @@ export default function ListCard({ artwork, priority, isHeroSlot }: ListCardProp
     <article
       className="painting-list-item"
       data-hero-slot={isHeroSlot ? 'true' : undefined}
+      data-accent={accent.accent}
+      data-page={accent.page}
     >
       <Link
         href={`/${artwork.slug}`}

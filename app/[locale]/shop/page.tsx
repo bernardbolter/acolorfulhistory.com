@@ -4,6 +4,7 @@ import ListCard from '@/components/Home/ListCard'
 import SiteChrome from '@/components/Shell/SiteChrome'
 import { Link } from '@/i18n/routing'
 import { getHomepageArtworks } from '@/lib/homepageArtworks'
+import { getPaintingAccent } from '@/lib/paintingAccents'
 import { PRINTS_LIVE } from '@/lib/prints'
 
 interface Props {
@@ -45,7 +46,11 @@ export default async function ShopPage({ params }: Props) {
           ) : (
             <div className="shop-originals-grid">
               {originals.map((artwork) => (
-                <ListCard key={artwork.slug} artwork={artwork} />
+                <ListCard
+                  key={artwork.slug}
+                  artwork={artwork}
+                  accent={getPaintingAccent(artwork.slug)}
+                />
               ))}
             </div>
           )}

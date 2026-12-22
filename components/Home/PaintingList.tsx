@@ -6,6 +6,7 @@ import type {
   HomepageFacets,
   HomepageFilters,
 } from '@/lib/homepageArtworks'
+import { getPaintingAccent } from '@/lib/paintingAccents'
 import type { Artwork } from '@/types/artwork'
 
 interface PaintingListProps {
@@ -55,11 +56,19 @@ export default async function PaintingList({
 
       <div className="painting-list-column">
         {showHero && heroArtwork && (
-          <HeroListItem key={`hero-${heroArtwork.slug}`} artwork={heroArtwork} />
+          <HeroListItem
+            key={`hero-${heroArtwork.slug}`}
+            artwork={heroArtwork}
+            accent={getPaintingAccent(heroArtwork.slug)}
+          />
         )}
 
         {listArtworks.map((artwork) => (
-          <ListCard key={artwork.slug} artwork={artwork} />
+          <ListCard
+            key={artwork.slug}
+            artwork={artwork}
+            accent={getPaintingAccent(artwork.slug)}
+          />
         ))}
       </div>
     </main>

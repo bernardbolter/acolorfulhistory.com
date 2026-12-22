@@ -10,7 +10,7 @@ The idea behind it: parts of history are always hidden. Paint covers part of the
 
 | Moment | What happens |
 |---|---|
-| Hero (first painting only) | The painted fields fly in and land. Unchanged, see the hero briefs. |
+| Hero (first painting only) | The painted fields fly in and land. Unchanged, see the hero briefs. If no hero plays, the first painting gets the strip. |
 | Every other painting in the list | A strip crosses a black and white version and turns it to colour. §21.3 |
 | Text beside a painting | A shape from the painting sits behind it, in colour, then fades to grey. §21.4 |
 | Opening a page | One colour fills the screen and hides its letter in the logo. §21.6 |
@@ -33,6 +33,7 @@ No entry for a painting: neutral grey year label, no shape, `page` = `$paint-sky
 
 ### 21.3 The strip
 
+- At `l:` the text sits beside the painting, on the right, aligned to its bottom edge. Below `l:` it sits under the painting.
 - Start: the painting in black and white (`grayscale(1) contrast(.92) brightness(1.08)` on the same image file).
 - A vertical strip crosses it. Behind the strip: full colour. The strip shows the single column of the painting that it is crossing, stretched sideways. A 7px `$paint-warm-white` gap on each side while it moves.
 - It travels **towards the text**. If the text sits on the left, it runs right to left. If the text sits below, left to right.
@@ -58,8 +59,8 @@ The painting's `shape`, stretched to fill the text block, behind title, year and
 
 ### 21.5 Artwork page
 
-- The history section carries the painting's `shape` in `shapeHex`, large, at the right edge of the page, never touching text. It does not fade.
-- **Look back:** the strip can be dragged over the painting to compare. Uses the transfer image from `ach.revealSlider` when there is one, otherwise the black and white version. Keyboard and touch must work.
+- The historical dates section carries the painting's `shape` in `shapeHex`, large, at the right edge of the page, never touching text. It does not fade.
+- **Look back:** A new control on the painting itself. The existing RevealSlider modal stays as it is. The strip can be dragged over the painting to compare. Uses the transfer image from `ach.revealSlider` when there is one, otherwise the black and white version. Keyboard and touch must work.
 
 ### 21.6 Page transition
 
