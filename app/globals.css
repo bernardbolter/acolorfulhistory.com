@@ -1872,8 +1872,7 @@ body {
   transition: fill 1500ms ease 150ms;
 }
 
-.painting-list-item[data-reveal='waiting'] .painting-text-shape polygon,
-.painting-list-item[data-reveal='playing'] .painting-text-shape polygon {
+.painting-list-item[data-reveal='waiting'] .painting-text-shape polygon {
   fill: var(--shape-fill);
   transition: none;
 }
