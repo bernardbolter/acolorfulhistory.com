@@ -1,30 +1,30 @@
 /**
  * Commission product data — static, never in Payload.
- * Prices, sizes, ladder (large only), and mode definitions for /commissions.
+ * Prices are EUR. A square costs its side in centimetres times ten.
+ * 50×100 cm is the fixed exception (€700), not 50×10.
  */
 
-export type CommissionSizeId = 'large' | 'small'
+export type CommissionSizeId = 'small' | 'wide' | 'large'
 
 export type CommissionModeId = 'yours' | 'found' | 'taken'
 
 export type CommissionSize = {
   id: CommissionSizeId
-  /** Short edge in centimetres (square). */
-  cm: number
-  /** Short edge in inches (square). */
-  inches: number
-  /** USD. Small is approximate (~$450); large follows the trip ladder. */
-  priceUsd: number
+  widthCm: number
+  heightCm: number
+  widthInches: number
+  heightInches: number
+  /** EUR. */
+  priceEur: number
   priceIsApproximate: boolean
 }
 
-/** Large-size ladder only — counted in studio trips. Small-size ladder undecided. */
+/** Published size prices. Trip number does not change them. */
 export type LadderRung = {
-  /** Trip number; trip 4 means trip 4 and after. */
-  tripNumber: number
-  priceUsd: number
-  /** True when this rung covers trip N and every later trip. */
-  andAfter?: boolean
+  id: CommissionSizeId
+  widthCm: number
+  heightCm: number
+  priceEur: number
 }
 
 export type CommissionMode = {
@@ -39,27 +39,41 @@ export const COMMISSION_MEDIUM = 'Acrylic photo transfer on canvas'
 
 export const COMMISSION_SIZES: readonly CommissionSize[] = [
   {
-    id: 'large',
-    cm: 80,
-    inches: 30,
-    priceUsd: 800,
+    id: 'small',
+    widthCm: 50,
+    heightCm: 50,
+    widthInches: 20,
+    heightInches: 20,
+    priceEur: 500,
     priceIsApproximate: false,
   },
   {
-    id: 'small',
-    cm: 50,
-    inches: 20,
-    priceUsd: 450,
-    priceIsApproximate: true,
+    id: 'wide',
+    widthCm: 50,
+    heightCm: 100,
+    widthInches: 20,
+    heightInches: 39,
+    priceEur: 700,
+    priceIsApproximate: false,
+  },
+  {
+    id: 'large',
+    widthCm: 80,
+    heightCm: 80,
+    widthInches: 30,
+    heightInches: 30,
+    priceEur: 800,
+    priceIsApproximate: false,
   },
 ] as const
 
-export const COMMISSION_LADDER_LARGE: readonly LadderRung[] = [
-  { tripNumber: 1, priceUsd: 800 },
-  { tripNumber: 2, priceUsd: 1100 },
-  { tripNumber: 3, priceUsd: 1400 },
-  { tripNumber: 4, priceUsd: 1800, andAfter: true },
-] as const
+export const COMMISSION_LADDER_LARGE: readonly LadderRung[] =
+  COMMISSION_SIZES.map(({ id, widthCm, heightCm, priceEur }) => ({
+    id,
+    widthCm,
+    heightCm,
+    priceEur,
+  }))
 
 export const COMMISSION_MODES: readonly CommissionMode[] = [
   { id: 'yours', availability: 'always' },
@@ -76,21 +90,20 @@ export const ARTSPAN_PROOF_URL =
   'https://bernardbolter.com/events/artspan-selections-2017-heron-arts'
 export const ARCHIVE_PROOF_URL = 'https://bernardbolter.com'
 
-/** Large-size USD for a given trip number (trip 4+ → $1,800). */
+/** Large size is €800 on every trip. The trip number no longer changes the price. */
 export function ladderPriceForTrip(tripNumber: number): number {
-  if (tripNumber <= 1) return 800
-  if (tripNumber === 2) return 1100
-  if (tripNumber === 3) return 1400
-  return 1800
+  void tripNumber
+  return 800
 }
 
-export function formatUsd(
+export function formatEur(
   amount: number,
+  locale: string,
   options?: { approximate?: boolean }
 ): string {
-  const formatted = new Intl.NumberFormat('en-US', {
+  const formatted = new Intl.NumberFormat(locale, {
     style: 'currency',
-    currency: 'USD',
+    currency: 'EUR',
     maximumFractionDigits: 0,
   }).format(amount)
   return options?.approximate ? `~${formatted}` : formatted

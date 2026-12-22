@@ -10,7 +10,7 @@ import {
   COMMISSION_LADDER_LARGE,
   COMMISSION_MEDIUM,
   COMMISSION_SIZES,
-  formatUsd,
+  formatEur,
 } from '@/lib/commissions'
 import {
   deriveStudioPeriodDisplay,
@@ -41,8 +41,6 @@ export default async function NeighborhoodPageShell({
   const locale = await getLocale()
   const period = getStudioPeriod()
   const display = deriveStudioPeriodDisplay(period)
-  const tripNumber = period?.tripNumber ?? 1
-
   let studioPeriodLabel: string
   switch (display.displayState) {
     case 'none-scheduled':
@@ -133,18 +131,25 @@ export default async function NeighborhoodPageShell({
           {COMMISSION_SIZES.map((size) => (
             <li key={size.id}>
               <p className="text-body font-medium text-text-primary">
-                {t('commissionsSizeLabel', {
-                  cm: size.cm,
-                  inches: size.inches,
-                })}
+                {size.widthCm === size.heightCm
+                  ? t('commissionsSizeLabel', {
+                      cm: size.widthCm,
+                      inches: size.widthInches,
+                    })
+                  : t('commissionsSizeLabelRect', {
+                      widthCm: size.widthCm,
+                      heightCm: size.heightCm,
+                      widthIn: size.widthInches,
+                      heightIn: size.heightInches,
+                    })}
               </p>
               <p className="mt-2 text-body text-text-dark">
-                {formatUsd(size.priceUsd, {
+                {formatEur(size.priceEur, locale, {
                   approximate: size.priceIsApproximate,
                 })}
                 <span className="text-text-muted">
                   {' '}
-                  {t('commissionsUsdNote')}
+                  {t('commissionsCurrencyNote')}
                 </span>
               </p>
             </li>
@@ -167,36 +172,14 @@ export default async function NeighborhoodPageShell({
           {t('commissionsLadderIntro')}
         </p>
         <ol className="mt-8 max-w-2xl space-y-3 text-body text-text-dark">
-          {COMMISSION_LADDER_LARGE.map((rung) => {
-            const isCurrent =
-              rung.andAfter
-                ? tripNumber >= rung.tripNumber
-                : tripNumber === rung.tripNumber
-            return (
-              <li
-                key={rung.tripNumber}
-                className={
-                  isCurrent ? 'font-medium text-text-primary' : undefined
-                }
-              >
-                {rung.andAfter
-                  ? t('commissionsLadderRungAfter', {
-                      trip: rung.tripNumber,
-                      price: formatUsd(rung.priceUsd),
-                    })
-                  : t('commissionsLadderRung', {
-                      trip: rung.tripNumber,
-                      price: formatUsd(rung.priceUsd),
-                    })}
-                {isCurrent ? (
-                  <span className="text-text-muted">
-                    {' '}
-                    {t('commissionsLadderCurrent')}
-                  </span>
-                ) : null}
-              </li>
-            )
-          })}
+          {COMMISSION_LADDER_LARGE.map((rung) => (
+            <li key={rung.id}>
+              {t('commissionsLadderRung', {
+                size: `${rung.widthCm}×${rung.heightCm} cm`,
+                price: formatEur(rung.priceEur, locale),
+              })}
+            </li>
+          ))}
         </ol>
       </section>
 
@@ -374,6 +357,7 @@ export default async function NeighborhoodPageShell({
               modeTaken: t('commissionsFormModeTaken'),
               size: t('commissionsFormSize'),
               sizeLarge: t('commissionsFormSizeLarge'),
+              sizeWide: t('commissionsFormSizeWide'),
               sizeSmall: t('commissionsFormSizeSmall'),
               sizeUnsure: t('commissionsFormSizeUnsure'),
               note: t('commissionsFormNote'),

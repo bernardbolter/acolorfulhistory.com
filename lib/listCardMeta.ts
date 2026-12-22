@@ -50,7 +50,8 @@ export function listPlaceYearLabel(artwork: Artwork): string {
  * Hide the site's own series name ("A Colorful History") — repeating it
  * on almost every card is noise, not metadata. Permanent: see
  * docs/artwork/decision-four-open-calls-pass-2.md §1.
- * Non-primary series (Breaking Down Art, Gates of Perception) still show.
+ * Any other series name still shows. Breaking Down Art is not in
+ * SITE_SERIES_SLUGS, so those records are not on this list.
  */
 export function listSeriesLabel(artwork: Artwork): string | undefined {
   const slug = artwork.seriesSlug?.trim()
