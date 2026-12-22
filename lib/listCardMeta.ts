@@ -45,6 +45,13 @@ export function listPlaceYearLabel(artwork: Artwork): string {
   return city || (year ? String(year) : '')
 }
 
+/** City only — the year sits in the accent label. */
+export function listPlaceLabel(artwork: Artwork): string {
+  return artwork.artworkFields.city
+    ? titleCaseCity(artwork.artworkFields.city)
+    : ''
+}
+
 /**
  * Series tag for the list card. Show it when it is informative.
  * Hide the site's own series name ("A Colorful History") — repeating it

@@ -90,13 +90,16 @@ def sheet(rows, path):
         w = int(img.shape[1] * H / img.shape[0])
         c = np.full((H + 34, w + 300, 3), 239, np.uint8)
         c[:H, :w] = cv2.resize(img, (w, H), interpolation=cv2.INTER_AREA)
-        p = np.float32(d["shape"]); lo, hi = p.min(0), p.max(0)
-        q = ((p - lo) / np.maximum(hi - lo, 1e-6) * [180, 130] + [w + 16, 14]).astype(np.int32)
-        cv2.fillPoly(c, [q], rgb(d["shapeHex"])[::-1], cv2.LINE_AA)
+        if d.get("shape") and d.get("shapeHex"):
+            p = np.float32(d["shape"]); lo, hi = p.min(0), p.max(0)
+            q = ((p - lo) / np.maximum(hi - lo, 1e-6) * [180, 130] + [w + 16, 14]).astype(np.int32)
+            cv2.fillPoly(c, [q], rgb(d["shapeHex"])[::-1], cv2.LINE_AA)
         cv2.putText(c, "Title 1899", (w + 40, 100), 0, .7, (26, 26, 26), 1, cv2.LINE_AA)
         for i, k in enumerate(("accent", "page", "shapeHex")):
             x = w + 16 + i * 92
-            c[165:200, x:x + 84] = rgb(d[k])[::-1]
+            hex_value = d.get(k)
+            if hex_value:
+                c[165:200, x:x + 84] = rgb(hex_value)[::-1]
             cv2.putText(c, k.replace("Hex", ""), (x, 218), 0, .42, (60, 60, 60), 1, cv2.LINE_AA)
         cv2.putText(c, slug[:44] + ("   REVIEW" if d["review"] else ""), (4, H + 22), 0, .5,
                     (0, 0, 190) if d["review"] else (40, 40, 40), 1, cv2.LINE_AA)
@@ -117,9 +120,11 @@ def main():
         if f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"): continue
         img = cv2.imread(str(f))
         if img is None: print("unreadable:", f.name); continue
-        d = old[f.stem] if old.get(f.stem, {}).get("locked") else propose(img)
+        prev = old.get(f.stem) or {}
+        keep = bool(prev.get("locked") or ("shape" in prev and prev.get("shape") is None))
+        d = prev if keep else propose(img)
         res[f.stem] = d; rows.append((f.stem, img, d))
-        print(f.stem, d["accent"], d["page"], d["shapeHex"], "REVIEW" if d["review"] else "")
+        print(f.stem, d["accent"], d["page"], d.get("shapeHex"), "REVIEW" if d["review"] else "")
     out.write_text(json.dumps(res, indent=1, sort_keys=True))
     if a.sheet and rows: sheet(rows, a.sheet)
 

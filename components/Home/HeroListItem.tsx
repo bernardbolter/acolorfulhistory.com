@@ -10,6 +10,9 @@ import { Link } from '@/i18n/routing'
 import HeroFieldLayer from '@/components/Home/HeroFieldLayer'
 import PaintingListMeta from '@/components/Home/PaintingListMeta'
 import ListCard from '@/components/Home/ListCard'
+import TextShape from '@/components/Home/TextShape'
+import YearLabel from '@/components/Home/YearLabel'
+import { listCardTitle, listCardYearLabel } from '@/lib/listCardYear'
 import {
   buildHeroListTimeline,
   computePhotoCoverTransform,
@@ -45,26 +48,11 @@ function titleCaseCity(city: string): string {
     .join(' ')
 }
 
-/** Prefer historical source year, then year in title/slug, then paint year. */
-function heroCaptionYear(artwork: Artwork): number | undefined {
-  const fromSource = artwork.ach?.source?.approximateDateYear
-  if (typeof fromSource === 'number' && fromSource > 0) return fromSource
-
-  const fromTitle = artwork.title?.match(/\b(1[0-9]{3}|20[0-2][0-9])\b/)
-  if (fromTitle) return Number(fromTitle[1])
-
-  const fromSlug = artwork.slug?.match(/\b(1[0-9]{3}|20[0-2][0-9])\b/)
-  if (fromSlug) return Number(fromSlug[1])
-
-  const paintYear = artwork.yearCreated ?? artwork.artworkFields.year
-  return paintYear && paintYear > 0 ? paintYear : undefined
-}
-
 function placeYearLabel(artwork: Artwork): string {
   const city = artwork.artworkFields.city
     ? titleCaseCity(artwork.artworkFields.city)
     : ''
-  const year = heroCaptionYear(artwork)
+  const year = listCardYearLabel(artwork)
   if (city && year) return `${city} . ${year}`
   return city || (year ? String(year) : '')
 }
@@ -300,8 +288,7 @@ export default function HeroListItem({ artwork, accent }: HeroListItemProps) {
         atEnd ? ' is-at-end' : ''
       }${ready ? ' is-ready' : ''}`}
       data-hero-slot="true"
-      data-accent={accent.accent}
-      data-page={accent.page}
+      data-tint={accent.accent}
     >
       <div
         ref={listAnchorRef}
@@ -374,7 +361,13 @@ export default function HeroListItem({ artwork, accent }: HeroListItemProps) {
           </div>
 
           <div ref={metaRef} className="hero-list-meta painting-list-copy">
-            <h2 className="painting-list-title">{artwork.title}</h2>
+            <TextShape
+              shape={accent.shape}
+              shapeHex={accent.shapeHex}
+              faded={atEnd}
+            />
+            <h2 className="painting-list-title">{listCardTitle(artwork)}</h2>
+            <YearLabel year={listCardYearLabel(artwork)} accent={accent.accent} />
             <PaintingListMeta artwork={artwork} />
           </div>
         </Link>

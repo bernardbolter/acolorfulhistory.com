@@ -1,6 +1,7 @@
 import HeroListItem from '@/components/Home/HeroListItem'
 import HomeFilterBar from '@/components/Home/HomeFilterBar'
 import HomeListReveal from '@/components/Home/HomeListReveal'
+import ListRevealRoot from '@/components/Home/ListRevealRoot'
 import ImprovementInterlude from '@/components/Home/Interludes/ImprovementInterlude'
 import MopInterlude from '@/components/Home/Interludes/MopInterlude'
 import SmallHistoriesInterlude from '@/components/Home/Interludes/SmallHistoriesInterlude'
@@ -90,11 +91,23 @@ export default async function HomePageShell({
   })
 
   return (
-    <main className="painting-list-page zone-field home-list-page">
+    <main
+      className="painting-list-page zone-field home-list-page"
+      data-reveals={filtersActive ? 'off' : 'on'}
+    >
       {ordered.length === 0 ? (
         <p className="text-body text-text-muted">{t('noMatchingArtworks')}</p>
       ) : (
-        <HomeListReveal slots={slots}>{nodes}</HomeListReveal>
+        <>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{if(document.querySelector('[data-reveals="off"]'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-reveal-arm','1')}catch(e){}})();`,
+            }}
+          />
+          <ListRevealRoot revealsEnabled={!filtersActive}>
+            <HomeListReveal slots={slots}>{nodes}</HomeListReveal>
+          </ListRevealRoot>
+        </>
       )}
       <HomeFilterBar
         facets={facets}

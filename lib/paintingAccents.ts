@@ -20,8 +20,8 @@ export type PaintingAccent = {
 type PaintingAccentRecord = {
   accent?: string
   page?: string
-  shapeHex?: string
-  shape?: number[][]
+  shapeHex?: string | null
+  shape?: number[][] | null
   review?: boolean
   locked?: boolean
 }

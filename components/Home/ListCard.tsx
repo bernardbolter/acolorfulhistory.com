@@ -1,9 +1,12 @@
 'use client'
 
 import type { CSSProperties } from 'react'
-import Image from 'next/image'
 import { Link } from '@/i18n/routing'
 import PaintingListMeta from '@/components/Home/PaintingListMeta'
+import PaintingReveal from '@/components/Home/PaintingReveal'
+import TextShape from '@/components/Home/TextShape'
+import YearLabel from '@/components/Home/YearLabel'
+import { listCardTitle, listCardYearLabel } from '@/lib/listCardYear'
 import {
   listImageOrientationClass,
   listImageStyleVars,
@@ -25,13 +28,14 @@ export default function ListCard({ artwork, accent, priority, isHeroSlot }: List
   const aspectRatio = resolveListAspectRatio(artwork.aspectRatio)
   const orientationClass = listImageOrientationClass(artwork.artworkFields.orientation)
   const imageStyleVars = listImageStyleVars(artwork)
+  const year = listCardYearLabel(artwork)
+  const title = listCardTitle(artwork)
 
   return (
     <article
       className="painting-list-item"
       data-hero-slot={isHeroSlot ? 'true' : undefined}
-      data-accent={accent.accent}
-      data-page={accent.page}
+      data-tint={accent.accent}
     >
       <Link
         href={`/${artwork.slug}`}
@@ -46,11 +50,10 @@ export default function ListCard({ artwork, accent, priority, isHeroSlot }: List
           }}
         >
           {imageUrl && (
-            <Image
+            <PaintingReveal
+              slug={artwork.slug}
               src={imageUrl}
               alt={artwork.title}
-              fill
-              className="object-contain"
               sizes="(min-width: 769px) 100vw, 100vw"
               priority={priority}
             />
@@ -58,7 +61,13 @@ export default function ListCard({ artwork, accent, priority, isHeroSlot }: List
         </div>
 
         <div className="painting-list-copy">
-          <h2 className="painting-list-title">{artwork.title}</h2>
+          <TextShape
+            shape={accent.shape}
+            shapeHex={accent.shapeHex}
+            faded
+          />
+          <h2 className="painting-list-title">{title}</h2>
+          <YearLabel year={year} accent={accent.accent} />
           <PaintingListMeta artwork={artwork} />
         </div>
       </Link>
