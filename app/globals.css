@@ -2685,3 +2685,378 @@ html[data-reveal-arm='1'] [data-reveals='on'] .painting-reveal:not(.is-done) {
     max-width: 42rem;
   }
 }
+
+/* Stage 3 adverts. Section 21.7. Faces are advert-only variables. */
+.home-advert-slot,
+.advert-design-system {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 58.75rem;
+  margin: 1.25rem auto 2.5rem;
+}
+
+.advert-design-system {
+  padding: 2rem 1.25rem 4rem;
+}
+
+.advert {
+  color: #1a1a1a;
+}
+
+.advert-stereo {
+  position: relative;
+  background: #c4907a;
+  border-radius: 1rem;
+  padding: 1.25rem 1rem 1.25rem;
+}
+
+.advert-stereo:focus-visible,
+.advert-notice:focus-visible {
+  outline: 0.125rem solid #1a1a1a;
+  outline-offset: 0.2rem;
+}
+
+.advert-stereo-side {
+  display: none;
+}
+
+.advert-stereo-windows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  align-items: end;
+}
+
+.advert-stereo-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: #c4907a;
+}
+
+.advert-stereo-image {
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.7s ease;
+}
+
+.advert-stereo:hover .advert-stereo-image,
+.advert-stereo:focus-within .advert-stereo-image,
+.advert-stereo:focus-visible .advert-stereo-image,
+.advert-stereo.is-centred .advert-stereo-image {
+  filter: none;
+}
+
+.advert-stereo-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.1rem;
+}
+
+.advert-stereo h2,
+.advert-prints h2 {
+  margin: 0;
+  font-family: var(--font-limelight), cursive;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4.4vw, 2.625rem);
+  line-height: 1;
+}
+
+.advert-stereo p {
+  margin: 0.4rem 0 0;
+  max-width: 46ch;
+  font-family: var(--font-advert-text), Georgia, serif;
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.advert-stereo-button,
+.advert-notice-button,
+.advert-prints-button,
+.advert-prints-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.advert-stereo-button {
+  border: 0.125rem solid #1a1a1a;
+  color: #1a1a1a;
+  background: transparent;
+}
+
+.advert-notice {
+  background: #f7f6f1;
+  border: 0.4375rem solid #1a1a1a;
+  outline: 0.09375rem solid #1a1a1a;
+  outline-offset: -0.875rem;
+  padding: 2.4rem 1.25rem 2.2rem;
+  text-align: center;
+  font-family: var(--font-advert-text), Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.advert-notice-kicker {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.375rem;
+}
+
+.advert-notice h2 {
+  margin: 0.5rem 0 0.35rem;
+  font-family: var(--font-advert-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 8.6vw, 5.75rem);
+  line-height: 0.95;
+}
+
+.advert-notice-by {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.advert-cut {
+  position: relative;
+  margin: 1.5rem 0 1.35rem;
+  border-block: 0.1875rem double #1a1a1a;
+  padding: 0.5rem 0;
+  isolation: isolate;
+}
+
+.advert-cut-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.advert-cut::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 35%;
+  bottom: 26%;
+  width: 25%;
+  background: #e8c15a;
+  transition: width 1s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.advert-notice:hover .advert-cut::before,
+.advert-notice:focus-within .advert-cut::before,
+.advert-notice:focus-visible .advert-cut::before {
+  width: 58%;
+}
+
+.advert-notice-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  line-height: 1.3;
+}
+
+.advert-notice-modes b {
+  display: block;
+  font-family: var(--font-advert-display), Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5625rem;
+  line-height: 1.2;
+}
+
+.advert-notice-rates {
+  max-width: 26.875rem;
+  margin: 1.6rem auto 0.6rem;
+  font-size: 1.3125rem;
+}
+
+.advert-notice-rates div {
+  display: flex;
+  align-items: baseline;
+}
+
+.advert-notice-rates div::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  border-bottom: 0.125rem dotted #1a1a1a;
+  margin: 0 0.5rem;
+}
+
+.advert-notice-rates b {
+  order: 2;
+  font-weight: 700;
+}
+
+.advert-notice-studio {
+  margin: 0.4rem 0 1.1rem;
+}
+
+.advert-notice-studio p {
+  margin: 0;
+  font-family: var(--font-advert-text), Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.advert-notice-button {
+  background: #1a1a1a;
+  color: #f7f6f1;
+  font-family: var(--font-advert-text), Georgia, serif;
+  font-size: 1.3125rem;
+}
+
+.advert-prints-wall {
+  background: #d9d6cf;
+  padding: 1.5rem 1rem 0;
+  overflow: hidden;
+}
+
+.advert-prints h2 {
+  text-align: center;
+  font-size: clamp(2.4rem, 9.6vw, 6.375rem);
+  line-height: 0.95;
+}
+
+.advert-prints-frames {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.advert-prints-frame {
+  background: #fff;
+  border: 0.2rem solid #1a1a1a;
+  padding: 12%;
+  box-shadow: 0.15rem 0.3rem 0.4rem rgb(0 0 0 / 0.2);
+}
+
+.advert-prints-picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #fff;
+}
+
+.advert-prints-image {
+  object-fit: contain;
+}
+
+.advert-prints-shelf {
+  height: 0.75rem;
+  margin: 2rem -1rem 0;
+  background: #5d4a3a;
+}
+
+.advert-prints-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 1.15rem 1.1rem;
+  background: #1a1a1a;
+  color: #f7f6f1;
+}
+
+.advert-prints-offer p {
+  margin: 0;
+  font-family: var(--font-advert-text), Georgia, serif;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+}
+
+.advert-prints-button,
+.advert-prints-soon {
+  background: #e8c15a;
+  color: #1a1a1a;
+  font-size: 1.1875rem;
+}
+
+@media (min-width: 769px) {
+  .advert-stereo {
+    padding: 1.625rem 3.625rem 1.5rem;
+  }
+
+  .advert-stereo-side {
+    display: block;
+    position: absolute;
+    top: 50%;
+    font-family: var(--font-advert-text), Georgia, serif;
+    font-size: 0.9375rem;
+    line-height: 1;
+    writing-mode: vertical-rl;
+    text-decoration: none;
+  }
+
+  .advert-stereo-side--start {
+    left: 1.35rem;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .advert-stereo-side--end {
+    right: 1.35rem;
+    transform: translateY(-50%);
+  }
+
+  .advert-notice {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .advert-notice-modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .advert-notice-modes > div {
+    padding: 0 1rem;
+  }
+
+  .advert-notice-modes > div + div {
+    border-inline-start: 0.0625rem solid #1a1a1a;
+  }
+
+  .advert-prints-wall {
+    padding: 2.4rem 2.2rem 0;
+  }
+
+  .advert-prints-frames {
+    gap: 1.1rem;
+    margin-top: 2.6rem;
+  }
+
+  .advert-prints-shelf {
+    margin-right: -2.2rem;
+    margin-left: -2.2rem;
+    margin-top: 3.2rem;
+  }
+
+  .advert-prints-offer {
+    padding-left: 2.2rem;
+    padding-right: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advert-stereo-image,
+  .advert-cut::before {
+    transition: none;
+  }
+
+  .advert-stereo-image {
+    filter: none;
+  }
+}

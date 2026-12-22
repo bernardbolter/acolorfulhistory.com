@@ -1,7 +1,14 @@
 // app/layout.tsx
 import './globals.css'
 import type { Metadata } from 'next'
-import { barlow, limelight, josefin, bodyFontClassName } from '@/lib/fonts'
+import {
+  barlow,
+  limelight,
+  josefin,
+  abrilFatface,
+  oldStandard,
+  bodyFontClassName,
+} from '@/lib/fonts'
 import { REVEAL_BOOT_SCRIPT } from '@/lib/revealBootScript'
 
 export const metadata: Metadata = {
@@ -18,7 +25,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${barlow.variable} ${limelight.variable} ${josefin.variable}`}
+      className={`${barlow.variable} ${limelight.variable} ${josefin.variable} ${abrilFatface.variable} ${oldStandard.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />

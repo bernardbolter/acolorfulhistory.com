@@ -2,21 +2,20 @@ import HeroListItem from '@/components/Home/HeroListItem'
 import HomeFilterBar from '@/components/Home/HomeFilterBar'
 import HomeListReveal from '@/components/Home/HomeListReveal'
 import ListRevealRoot from '@/components/Home/ListRevealRoot'
-import ImprovementInterlude from '@/components/Home/Interludes/ImprovementInterlude'
-import MopInterlude from '@/components/Home/Interludes/MopInterlude'
-import SmallHistoriesInterlude from '@/components/Home/Interludes/SmallHistoriesInterlude'
+import AdvertNotice from '@/components/Home/Adverts/AdvertNotice'
+import AdvertSmallHistories from '@/components/Home/Adverts/AdvertSmallHistories'
+import AdvertStereoCard from '@/components/Home/Adverts/AdvertStereoCard'
 import ListCard from '@/components/Home/ListCard'
 import { HOME_INTERLUDES, type HomeListSlot } from '@/lib/homeInterludes'
 import { getPaintingAccent } from '@/lib/paintingAccents'
 import {
-  findMopArtwork,
-  isPowellArtwork,
-  toInterludeWork,
-} from '@/lib/homeListOrder'
+  getStereoAdvertPanels,
+  pickSmallHistoryFrames,
+} from '@/lib/stereoAdvert'
 import type { HomepageFacets, HomepageFilters } from '@/lib/homepageArtworks'
 import type { Artwork } from '@/types/artwork'
 import type { ReactNode } from 'react'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 
 interface HomePageShellProps {
   heroArtwork: Artwork | null
@@ -36,7 +35,10 @@ export default async function HomePageShell({
   filtersActive,
 }: HomePageShellProps) {
   const t = await getTranslations()
+  const locale = await getLocale()
   const showHero = !filtersActive && heroArtwork != null
+  const stereoPanels = filtersActive ? null : await getStereoAdvertPanels(locale)
+  const printFrames = filtersActive ? [] : pickSmallHistoryFrames(artworks)
 
   const slots: HomeListSlot[] = []
   const nodes: ReactNode[] = []
@@ -65,25 +67,16 @@ export default async function HomePageShell({
 
     for (const interlude of HOME_INTERLUDES) {
       if (interlude.after !== position || interlude.after > ordered.length) continue
+      if (interlude.type === 'mop' && !stereoPanels) continue
       slots.push({ kind: 'interlude', after: interlude.after, type: interlude.type })
       nodes.push(
-        <div key={`interlude-${interlude.type}`} className="home-interlude-slot">
-          {interlude.type === 'mop' ? (
-            <MopInterlude
-              work={(() => {
-                const mop = findMopArtwork(artworks)
-                return mop ? toInterludeWork(mop) : null
-              })()}
-            />
+        <div key={`interlude-${interlude.type}`} className="home-advert-slot">
+          {interlude.type === 'mop' && stereoPanels ? (
+            <AdvertStereoCard panels={stereoPanels} />
           ) : interlude.type === 'smallHistories' ? (
-            <SmallHistoriesInterlude />
+            <AdvertSmallHistories frames={printFrames} />
           ) : (
-            <ImprovementInterlude
-              works={artworks
-                .filter(isPowellArtwork)
-                .sort((a, b) => (a.yearCreated ?? 0) - (b.yearCreated ?? 0))
-                .map(toInterludeWork)}
-            />
+            <AdvertNotice />
           )}
         </div>
       )

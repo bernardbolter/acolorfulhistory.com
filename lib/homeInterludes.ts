@@ -2,7 +2,7 @@
 export const HOME_INTERLUDES = [
   { after: 4, type: 'mop' },
   { after: 8, type: 'smallHistories' },
-  { after: 12, type: 'improvement' },
+  { after: 12, type: 'commissions' },
 ] as const
 
 export type HomeInterludeType = (typeof HOME_INTERLUDES)[number]['type']
