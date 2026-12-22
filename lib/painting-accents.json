@@ -24,148 +24,112 @@
   "shapeHex": "#D1B06B"
  },
  "alcatraz-1938": {
-  "accent": "#0243A7",
-  "page": "#2A1545",
-  "review": true,
-  "shape": [
-   [
-    0.2267,
-    0.0433
-   ],
-   [
-    0.7233,
-    0.305
-   ],
-   [
-    0.7333,
-    0.38
-   ],
-   [
-    0.6083,
-    0.5383
-   ],
-   [
-    0.155,
-    0.5183
-   ],
-   [
-    0.1067,
-    0.23
-   ]
-  ],
-  "shapeHex": "#0243A7"
+  "accent": "#0242A4",
+  "locked": true,
+  "page": "#4AAED4",
+  "review": false,
+  "shape": null,
+  "shapeHex": null
  },
  "alexanderplatz-1903": {
-  "accent": "#29501F",
-  "page": "#2A4A28",
-  "review": true,
+  "accent": "#5C2F34",
+  "locked": true,
+  "page": "#D4785A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.3144,
+    0.4967
    ],
    [
-    0.9983,
-    0.3933
+    0.3089,
+    0.7756
    ],
    [
-    0.7683,
-    0.6
+    0.2389,
+    0.7478
    ],
    [
-    0.0,
-    0.6483
-   ],
-   [
-    0.0,
-    0.0
+    0.24,
+    0.5322
    ]
   ],
-  "shapeHex": "#99D0EA"
+  "shapeHex": "#D59F61"
  },
  "anhalters-tor-2018": {
-  "accent": "#8FD6E4",
-  "page": "#A8D6E8",
-  "review": true,
+  "accent": "#99AE61",
+  "locked": true,
+  "page": "#8BAF62",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.9989,
+    0.7511
    ],
    [
-    0.9983,
-    0.7
+    0.9989,
+    0.7711
    ],
    [
-    0.0,
-    0.7833
-   ],
-   [
-    0.0,
-    0.0
+    0.5822,
+    0.7656
    ]
   ],
-  "shapeHex": "#8FD6E4"
+  "shapeHex": "#99AE61"
  },
  "baker-beach-1935": {
   "accent": "#026080",
+  "locked": true,
   "page": "#4AAED4",
   "review": false,
   "shape": [
    [
-    0.4583,
-    0.085
+    0.9989,
+    0.6756
    ],
    [
-    0.52,
-    0.185
+    0.9989,
+    0.9989
    ],
    [
-    0.3667,
-    0.5783
+    0.0033,
+    0.9989
    ],
    [
-    0.0,
-    0.6133
-   ],
-   [
-    0.0,
-    0.035
+    0.7789,
+    0.6733
    ]
   ],
-  "shapeHex": "#BFDFEE"
+  "shapeHex": "#A5968E"
  },
  "berlin-1911-2011": {
-  "accent": "#758291",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#E6BF05",
+  "locked": true,
+  "page": "#E8C15A",
+  "review": false,
   "shape": [
    [
-    0.22,
-    0.9567
+    0.8033,
+    0.4578
    ],
    [
-    0.275,
-    0.8133
+    0.8089,
+    0.48
    ],
    [
-    0.405,
-    0.7767
+    0.81,
+    0.54
    ],
    [
-    0.6767,
-    0.8167
+    0.79,
+    0.5867
    ],
    [
-    0.7267,
-    0.89
-   ],
-   [
-    0.625,
-    0.9967
+    0.7867,
+    0.4733
    ]
   ],
-  "shapeHex": "#929DA9"
+  "shapeHex": "#E6BF05"
  },
  "berlin-wall-1961-2020": {
   "accent": "#556824",
@@ -201,35 +165,28 @@
  },
  "berliner-schloss-1900": {
   "accent": "#095FC0",
-  "page": "#2A1545",
-  "review": true,
+  "locked": true,
+  "page": "#4AAED4",
+  "review": false,
   "shape": [
    [
-    0.7667,
-    0.0683
+    0.9078,
+    0.6589
    ],
    [
-    0.7933,
-    0.345
+    0.9989,
+    0.6622
    ],
    [
-    0.6717,
-    0.58
+    0.9989,
+    0.7222
    ],
    [
-    0.195,
-    0.6767
-   ],
-   [
-    0.0,
-    0.6417
-   ],
-   [
-    0.0083,
-    0.0
+    0.9056,
+    0.7333
    ]
   ],
-  "shapeHex": "#79D4F8"
+  "shapeHex": "#A69582"
  },
  "berliner-schloss-2019": {
   "accent": "#734A16",
@@ -288,96 +245,87 @@
   "shapeHex": "#808E33"
  },
  "brandenburg-gate-1947-1961-2020": {
-  "accent": "#C4EBF5",
-  "page": "#A8D6E8",
-  "review": true,
-  "shape": [
-   [
-    0.9983,
-    0.0
-   ],
-   [
-    0.9983,
-    0.4533
-   ],
-   [
-    0.0,
-    0.4567
-   ],
-   [
-    0.0,
-    0.0
-   ]
-  ],
-  "shapeHex": "#C4EBF5"
- },
- "brandenburger-tor-1899": {
-  "accent": "#A0DDF6",
-  "page": "#A8D6E8",
+  "accent": "#D7B26A",
+  "locked": true,
+  "page": "#E8C15A",
   "review": false,
   "shape": [
    [
-    0.0,
-    0.0
+    0.7833,
+    0.7333
    ],
    [
-    0.2017,
-    0.0
+    0.8189,
+    0.7489
    ],
    [
-    0.2767,
-    0.0533
+    0.8189,
+    0.9978
    ],
    [
-    0.3983,
-    0.3033
-   ],
-   [
-    0.34,
-    0.4
-   ],
-   [
-    0.2317,
-    0.4067
-   ],
-   [
-    0.0,
-    0.3333
+    0.7967,
+    0.9978
    ]
   ],
-  "shapeHex": "#A0DDF6"
+  "shapeHex": "#D7B26A"
  },
- "bulowstrasse-1912-2022": {
-  "accent": "#90C4F0",
-  "page": "#4AAED4",
-  "review": true,
+ "brandenburger-tor-1899": {
+  "accent": "#885B3B",
+  "locked": true,
+  "page": "#B8742A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.3622,
+    0.7344
    ],
    [
-    0.9983,
-    0.4267
+    0.6367,
+    0.7544
    ],
    [
-    0.86,
-    0.6467
+    0.9978,
+    0.9122
    ],
    [
-    0.195,
-    0.5533
+    0.9989,
+    0.9989
    ],
    [
-    0.0,
-    0.36
-   ],
-   [
-    0.0,
-    0.0
+    0.41,
+    0.9989
    ]
   ],
-  "shapeHex": "#90C4F0"
+  "shapeHex": "#E3D4B6"
+ },
+ "bulowstrasse-1912-2022": {
+  "accent": "#846C7D",
+  "locked": true,
+  "page": "#C4907A",
+  "review": false,
+  "shape": [
+   [
+    0.0422,
+    0.58
+   ],
+   [
+    0.05,
+    0.6067
+   ],
+   [
+    0.0467,
+    0.7556
+   ],
+   [
+    0.0111,
+    0.76
+   ],
+   [
+    0.0078,
+    0.5844
+   ]
+  ],
+  "shapeHex": "#C4CFBF"
  },
  "candlestick-park-1956": {
   "accent": "#D79D5F",
@@ -404,92 +352,91 @@
   "shapeHex": "#D79D5F"
  },
  "charlottenburger-tor-1910": {
-  "accent": "#71ACD1",
-  "page": "#4AAED4",
+  "accent": "#5E6E34",
+  "locked": true,
+  "page": "#2A4A28",
   "review": false,
   "shape": [
    [
-    0.8517,
-    0.6883
+    0.9989,
+    0.9989
    ],
    [
-    0.09,
-    0.6883
+    0.2344,
+    0.9989
    ],
    [
-    0.0733,
-    0.5617
+    0.0,
+    0.8567
    ],
    [
-    0.2833,
-    0.425
+    0.0,
+    0.7678
    ],
    [
-    0.585,
-    0.4017
+    0.8144,
+    0.7711
    ],
    [
-    0.75,
-    0.4933
+    0.9989,
+    0.93
    ]
   ],
-  "shapeHex": "#84C3E3"
+  "shapeHex": "#AEA397"
  },
  "checkpoint-charlie-1961-2025": {
-  "accent": "#6CB559",
+  "accent": "#6CB459",
+  "locked": true,
   "page": "#8BAF62",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.8433,
-    0.0
+    0.51,
+    0.1756
    ],
    [
-    0.84,
-    0.2233
+    0.5078,
+    0.38
    ],
    [
-    0.585,
-    0.4167
+    0.4578,
+    0.3844
    ],
    [
-    0.0,
-    0.3167
+    0.4233,
+    0.2578
    ],
    [
-    0.0,
-    0.0
+    0.4244,
+    0.2
    ]
   ],
-  "shapeHex": "#CBFBFF"
+  "shapeHex": "#6CB459"
  },
  "city-hall-1906": {
-  "accent": "#35653D",
-  "page": "#2A4A28",
-  "review": true,
+  "accent": "#3E1B21",
+  "locked": true,
+  "page": "#D4785A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.3589,
+    0.7367
    ],
    [
-    0.9983,
-    0.6417
+    0.0,
+    0.7722
    ],
    [
-    0.6017,
-    0.6217
+    0.0056,
+    0.74
    ],
    [
-    0.6133,
-    0.0717
-   ],
-   [
-    0.7117,
-    0.0
+    0.3244,
+    0.7211
    ]
   ],
-  "shapeHex": "#6FC8F0"
+  "shapeHex": "#D19A5A"
  },
  "clay-street-1875": {
   "accent": "#BDAD85",
@@ -592,45 +539,39 @@
   "shapeHex": "#E0A865"
  },
  "cliff-house-1902": {
-  "accent": "#72D0EF",
-  "page": "#4AAED4",
+  "accent": "#EBA554",
+  "locked": true,
+  "page": "#E8C15A",
   "review": false,
   "shape": [
    [
-    0.9983,
-    0.3417
+    0.9989,
+    0.5567
    ],
    [
-    0.9983,
-    0.4767
+    0.9989,
+    0.6089
    ],
    [
-    0.62,
-    0.6333
+    0.88,
+    0.6533
    ],
    [
-    0.2617,
-    0.625
+    0.78,
+    0.6344
    ],
    [
-    0.2783,
-    0.5467
-   ],
-   [
-    0.695,
-    0.315
-   ],
-   [
-    0.8867,
-    0.2683
+    0.8956,
+    0.5733
    ]
   ],
-  "shapeHex": "#72D0EF"
+  "shapeHex": "#EBA554"
  },
  "dennewitz-strasse-1905": {
-  "accent": "#88C1ED",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#43426A",
+  "locked": true,
+  "page": "#2A1545",
+  "review": false,
   "shape": [
    [
     0.9983,
@@ -728,60 +669,54 @@
   "shapeHex": "#C5DCE5"
  },
  "ferry-building-1875": {
-  "accent": "#61C1E7",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#A92A1E",
+  "locked": true,
+  "page": "#D4785A",
+  "review": false,
   "shape": [
    [
-    0.8567,
-    0.0083
+    0.2411,
+    0.8267
    ],
    [
-    0.855,
-    0.0967
+    0.5356,
+    0.7444
    ],
    [
-    0.1633,
-    0.5317
+    0.7878,
+    0.9989
    ],
    [
-    0.0,
-    0.495
-   ],
-   [
-    0.0,
-    0.0
+    0.2989,
+    0.8789
    ]
   ],
-  "shapeHex": "#61C1E7"
+  "shapeHex": "#FAA705"
  },
  "frankfurtor-tor-2018": {
-  "accent": "#6E7939",
-  "page": "#8BAF62",
-  "review": true,
+  "accent": "#B05822",
+  "locked": true,
+  "page": "#B8742A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.0,
+    0.6789
    ],
    [
-    0.9983,
-    0.6967
+    0.3178,
+    0.6856
    ],
    [
-    0.4483,
-    0.7433
+    0.3156,
+    0.7611
    ],
    [
     0.0,
-    0.67
-   ],
-   [
-    0.0,
-    0.0
+    0.7578
    ]
   ],
-  "shapeHex": "#42B0ED"
+  "shapeHex": "#B6B2A5"
  },
  "friedrichstrasse-1912-2022": {
   "accent": "#FEDB9C",
@@ -813,35 +748,24 @@
  },
  "golden-gate-bridge-1935": {
   "accent": "#40C9E8",
+  "locked": true,
   "page": "#4AAED4",
   "review": false,
   "shape": [
    [
-    0.95,
-    0.0817
+    0.0,
+    0.7411
    ],
    [
-    0.9983,
-    0.1683
+    0.9878,
+    0.9989
    ],
    [
-    0.9983,
-    0.5483
-   ],
-   [
-    0.5917,
-    0.5317
-   ],
-   [
-    0.5383,
-    0.395
-   ],
-   [
-    0.7633,
-    0.0967
+    0.0,
+    0.9989
    ]
   ],
-  "shapeHex": "#8FCFF3"
+  "shapeHex": "#7AB299"
  },
  "gorlitzer-tor-2018": {
   "accent": "#771903",
@@ -908,36 +832,30 @@
   "shapeHex": "#81C3EB"
  },
  "hallesches-tor-1894": {
-  "accent": "#F59802",
-  "page": "#B8742A",
+  "accent": "#CD0B0C",
+  "locked": true,
+  "page": "#D4785A",
   "review": false,
   "shape": [
    [
-    0.4433,
-    0.7733
-   ],
-   [
-    0.4317,
-    0.8267
-   ],
-   [
-    0.3217,
-    0.88
-   ],
-   [
     0.0,
-    0.8917
+    0.9633
    ],
    [
-    0.0,
-    0.8383
+    0.4811,
+    0.8767
+   ],
+   [
+    0.9989,
+    0.9989
    ]
   ],
-  "shapeHex": "#C6B7AA"
+  "shapeHex": "#F49702"
  },
  "hallesches-tor-1901": {
-  "accent": "#9BD0E8",
-  "page": "#A8D6E8",
+  "accent": "#1E85D0",
+  "locked": true,
+  "page": "#4AAED4",
   "review": false,
   "shape": [
    [
@@ -988,9 +906,10 @@
   "shapeHex": "#5C938E"
  },
  "judah-street-1903": {
-  "accent": "#6ABEE3",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#471713",
+  "locked": true,
+  "page": "#D4785A",
+  "review": false,
   "shape": [
    [
     0.7883,
@@ -1041,111 +960,107 @@
  },
  "kaiserspeicher-a-1875": {
   "accent": "#376687",
+  "locked": true,
   "page": "#4AAED4",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.81,
+    0.6156
    ],
    [
-    0.9983,
-    0.6217
+    0.9989,
+    0.6289
    ],
    [
-    0.0,
-    0.6917
+    0.9989,
+    0.6567
    ],
    [
-    0.0,
-    0.0
+    0.8122,
+    0.6422
    ]
   ],
-  "shapeHex": "#DAEAF1"
+  "shapeHex": "#EDD39E"
  },
  "kotbusser-tor-2018": {
-  "accent": "#73BED8",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#2A1545",
+  "locked": true,
+  "page": "#2A1545",
+  "review": false,
   "shape": [
    [
-    0.9983,
+    0.9989,
     0.0
    ],
    [
-    0.9983,
-    0.57
+    0.9989,
+    0.5767
    ],
    [
-    0.57,
-    0.655
+    0.3078,
+    0.6356
    ],
    [
     0.0,
-    0.4467
+    0.4522
    ],
    [
     0.0,
     0.0
    ]
   ],
-  "shapeHex": "#73BED8"
+  "shapeHex": "#72BED8"
  },
  "landsberger-tor-2018": {
   "accent": "#2CBFFF",
+  "locked": true,
   "page": "#4AAED4",
   "review": false,
   "shape": [
    [
-    0.03,
-    0.04
+    0.0,
+    0.8367
    ],
    [
-    0.9533,
-    0.05
+    0.2711,
+    0.8356
    ],
    [
-    0.9567,
-    0.6183
+    0.7089,
+    0.9989
    ],
    [
-    0.4417,
-    0.6933
-   ],
-   [
-    0.07,
-    0.6433
+    0.0,
+    0.9989
    ]
   ],
-  "shapeHex": "#2CBFFF"
+  "shapeHex": "#8FC8AA"
  },
  "lombard-street-1922": {
-  "accent": "#70C6EC",
-  "page": "#4AAED4",
+  "accent": "#8F482B",
+  "locked": true,
+  "page": "#D4785A",
   "review": false,
   "shape": [
    [
-    0.7217,
-    0.2617
+    0.5244,
+    0.7189
    ],
    [
-    0.5467,
-    0.4833
+    0.5289,
+    0.7389
    ],
    [
-    0.0,
-    0.5267
+    0.4967,
+    0.7433
    ],
    [
-    0.0,
-    0.1883
-   ],
-   [
-    0.3133,
-    0.1417
+    0.5122,
+    0.72
    ]
   ],
-  "shapeHex": "#70C6EC"
+  "shapeHex": "#C8B787"
  },
  "market-street-1906": {
   "accent": "#C97D13",
@@ -1177,31 +1092,28 @@
  },
  "new-york-1912-2012": {
   "accent": "#6EB7DD",
+  "locked": true,
   "page": "#4AAED4",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.9011,
+    0.5778
    ],
    [
-    0.9917,
-    0.5433
+    0.9989,
+    0.5578
    ],
    [
-    0.175,
-    0.72
+    0.9989,
+    0.9978
    ],
    [
-    0.0,
-    0.42
-   ],
-   [
-    0.0,
-    0.0
+    0.8978,
+    0.7289
    ]
   ],
-  "shapeHex": "#6EB7DD"
+  "shapeHex": "#918884"
  },
  "north-beach-1856": {
   "accent": "#01A5EC",
@@ -1228,45 +1140,35 @@
   "shapeHex": "#01A5EC"
  },
  "oranienburger-tor-1867": {
-  "accent": "#6ABCEB",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#90400B",
+  "locked": true,
+  "page": "#B8742A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.2067,
+    0.7311
    ],
    [
-    0.9983,
-    0.64
+    0.2978,
+    0.74
    ],
    [
-    0.58,
-    0.615
+    0.3033,
+    0.8633
    ],
    [
-    0.3583,
-    0.4783
-   ],
-   [
-    0.2683,
-    0.2767
-   ],
-   [
-    0.3217,
-    0.165
-   ],
-   [
-    0.5967,
-    0.0283
+    0.2078,
+    0.8533
    ]
   ],
-  "shapeHex": "#6ABCEB"
+  "shapeHex": "#C8B69F"
  },
  "portsmouth-square-1851": {
-  "accent": "#6C6653",
-  "page": "#2A4A28",
-  "review": true,
+  "accent": "#B26B12",
+  "locked": true,
+  "page": "#B8742A",
+  "review": false,
   "shape": [
    [
     0.7383,
@@ -1292,56 +1194,50 @@
   "shapeHex": "#C4D4E1"
  },
  "potsdammer-platz-1912-2022": {
-  "accent": "#88B7F5",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#754E6F",
+  "locked": true,
+  "page": "#2A1545",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.4922,
+    0.5889
    ],
    [
-    0.9983,
-    0.36
+    0.4944,
+    0.5378
    ],
    [
-    0.745,
-    0.5067
+    0.5933,
+    0.5511
    ],
    [
-    0.0,
-    0.4633
-   ],
-   [
-    0.0,
-    0.0
+    0.5922,
+    0.5822
    ]
   ],
-  "shapeHex": "#88B7F5"
+  "shapeHex": "#BD793F"
  },
  "potsdammer-tor-2018": {
-  "accent": "#6FC2E7",
-  "page": "#4AAED4",
-  "review": true,
+  "accent": "#E2AD42",
+  "locked": true,
+  "page": "#E8C15A",
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.9989,
+    0.8667
    ],
    [
-    0.9983,
-    0.67
+    0.5756,
+    0.7078
    ],
    [
-    0.0,
-    0.66
-   ],
-   [
-    0.0,
-    0.0
+    0.9989,
+    0.69
    ]
   ],
-  "shapeHex": "#6FC2E7"
+  "shapeHex": "#C2B6A0"
  },
  "powell-street-1895": {
   "accent": "#F6D993",
@@ -1373,6 +1269,7 @@
  },
  "prenzlauer-tor-2018": {
   "accent": "#77C4EA",
+  "locked": true,
   "page": "#4AAED4",
   "review": false,
   "shape": [
@@ -1405,6 +1302,7 @@
  },
  "reichstag-1894": {
   "accent": "#4C5811",
+  "locked": true,
   "page": "#2A4A28",
   "review": false,
   "shape": [
@@ -1433,36 +1331,38 @@
  },
  "reichstag-1971-2020": {
   "accent": "#3F6C17",
+  "locked": true,
   "page": "#8BAF62",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.4611,
+    0.3333
    ],
    [
-    0.9983,
-    0.5233
+    0.5667,
+    0.5556
    ],
    [
-    0.2967,
-    0.6
+    0.5667,
+    0.6222
    ],
    [
-    0.0,
-    0.4467
+    0.4656,
+    0.9067
    ],
    [
-    0.0,
-    0.0
+    0.45,
+    0.4622
    ]
   ],
-  "shapeHex": "#34C0FE"
+  "shapeHex": "#C4BEB3"
  },
  "reichstag-2020": {
   "accent": "#708882",
+  "locked": true,
   "page": "#4AAED4",
-  "review": true,
+  "review": false,
   "shape": [
    [
     0.0,
@@ -1485,27 +1385,32 @@
  },
  "rosenthaler-tor-1860": {
   "accent": "#4AC4EF",
+  "locked": true,
   "page": "#4AAED4",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.9989,
+    0.82
    ],
    [
-    0.9983,
-    0.7583
-   ],
-   [
-    0.0,
-    0.7767
+    0.9989,
+    0.9989
    ],
    [
     0.0,
-    0.0
+    0.9989
+   ],
+   [
+    0.0,
+    0.8456
+   ],
+   [
+    0.8433,
+    0.7367
    ]
   ],
-  "shapeHex": "#4AC4EF"
+  "shapeHex": "#B6AF98"
  },
  "russian-hill-1875": {
   "accent": "#82A9EB",
@@ -1533,8 +1438,9 @@
  },
  "san-francisco-city-1906": {
   "accent": "#011460",
-  "page": "#2A1545",
-  "review": true,
+  "locked": true,
+  "page": "#4AAED4",
+  "review": false,
   "shape": [
    [
     0.9983,
@@ -1581,8 +1487,9 @@
  },
  "schonhauser-tor-2018": {
   "accent": "#AE460F",
+  "locked": true,
   "page": "#B8742A",
-  "review": true,
+  "review": false,
   "shape": [
    [
     0.9983,
@@ -1609,88 +1516,88 @@
  },
  "south-park-1865": {
   "accent": "#551C15",
+  "locked": true,
   "page": "#D4785A",
   "review": false,
   "shape": [
    [
-    0.9983,
-    0.3217
+    0.9989,
+    0.8133
    ],
    [
-    0.9983,
-    0.6583
+    0.8822,
+    0.9989
    ],
    [
-    0.0,
-    0.665
+    0.3378,
+    0.9989
    ],
    [
-    0.0,
-    0.4967
+    0.33,
+    0.81
    ],
    [
-    0.1183,
-    0.4167
+    0.4022,
+    0.7544
+   ],
+   [
+    0.7311,
+    0.7356
    ]
   ],
-  "shapeHex": "#A6C6DE"
+  "shapeHex": "#BE9F81"
  },
  "spittlemarkt-1909": {
-  "accent": "#714736",
+  "accent": "#714636",
+  "locked": true,
   "page": "#C4907A",
-  "review": true,
+  "review": false,
   "shape": [
    [
-    0.9983,
-    0.0
+    0.6967,
+    0.5967
    ],
    [
-    0.9983,
-    0.68
+    0.6978,
+    0.7089
    ],
    [
-    0.2133,
-    0.5717
+    0.6689,
+    0.7122
    ],
    [
-    0.0,
-    0.4183
-   ],
-   [
-    0.0,
-    0.0
+    0.67,
+    0.5956
    ]
   ],
-  "shapeHex": "#9ED4EC"
+  "shapeHex": "#D69D5A"
  },
  "stralauer-tor-1902": {
   "accent": "#62AF50",
+  "locked": true,
   "page": "#8BAF62",
   "review": false,
   "shape": [
    [
-    0.1667,
-    0.0
+    0.9989,
+    0.6444
    ],
    [
-    0.12,
-    0.5867
+    0.2178,
+    0.5933
    ],
    [
-    0.0,
-    0.59
-   ],
-   [
-    0.0,
-    0.0
+    0.9778,
+    0.5911
    ]
   ],
-  "shapeHex": "#B2C2D5"
+  "shapeHex": "#62AD50"
  },
  "telegraph-hill-1868": {
-  "accent": "#4C6B71",
+  "accent": "#4D6A6F",
+  "locked": true,
   "page": "#2A4A28",
-  "review": true,
+  "review": false,
   "shape": [
    [
     0.5117,
@@ -1900,9 +1807,10 @@
   "shapeHex": "#78C681"
  },
  "world-war-one": {
-  "accent": "#E7E4D4",
-  "page": "#A8D6E8",
-  "review": true,
+  "accent": "#7D9068",
+  "locked": true,
+  "page": "#8BAF62",
+  "review": false,
   "shape": [
    [
     0.33,
