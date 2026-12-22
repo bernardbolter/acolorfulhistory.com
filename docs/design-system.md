@@ -1079,7 +1079,7 @@ The idea behind it: parts of history are always hidden. Paint covers part of the
 
 No entry for a painting: neutral grey year label, no shape, `page` = `$paint-sky-warm`. Never an error.
 
-**Ground tint:** the page background moves to 91% `#EFEFEF` + 9% `accent` for the painting at the middle of the screen, over 1.2s. Between paintings it returns to `$surface-page`.
+**Ground tint:** the page background moves to 96% `#EFEFEF` + 4% `accent` for the painting at the middle of the screen, over 1.2s. Between paintings it returns to `$surface-page`.
 
 ### 21.3 The strip
 

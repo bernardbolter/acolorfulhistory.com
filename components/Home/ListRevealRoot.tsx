@@ -62,8 +62,9 @@ export default function ListRevealRoot({
         accent = node.dataset.tint || ''
       }
     })
+    const baseShare = Math.round((1 - REVEAL.groundTintAccentShare) * 100)
     page.style.backgroundColor = accent
-      ? `color-mix(in srgb, #EFEFEF 91%, ${accent})`
+      ? `color-mix(in srgb, #EFEFEF ${baseShare}%, ${accent})`
       : ''
     page.style.transition = `background-color ${REVEAL.groundTintMs}ms ease`
   }, [])

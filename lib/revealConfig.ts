@@ -15,7 +15,7 @@ export const REVEAL = {
   inViewThreshold: 0.45,
   outOfViewThreshold: 0,
   groundTintMs: 1200,
-  groundTintAccentShare: 0.09,
+  groundTintAccentShare: 0.04,
   sessionKeyPrefix: 'ach-strip:',
 } as const
 
