@@ -73,3 +73,18 @@ export function listImageStyleVars(artwork: Artwork): Record<string, string | nu
     '--list-size-scale': resolveListSizeScale(artwork),
   }
 }
+
+/**
+ * `sizes` for a list painting: the real displayed width at each breakpoint,
+ * including the orientation cap, size scale, and 85vh height cap.
+ */
+export function listImageSizes(artwork: Artwork): string {
+  const aspect = resolveListAspectRatio(artwork.aspectRatio)
+  const scale = resolveListSizeScale(artwork)
+  const orientation = normalizeListOrientation(artwork.artworkFields.orientation)
+  const mobileCap = orientation === 'portrait' ? 0.92 : 0.85
+  const desktopCap = orientation === 'portrait' ? 0.85 : 0.65
+  const mobile = `min(calc(${(mobileCap * scale).toFixed(4)} * min(100vw - 2.5rem, 40rem)), calc(85vh * ${aspect}))`
+  const desktop = `min(calc(${(desktopCap * scale).toFixed(4)} * min(calc(100vw - 2 * clamp(1.5rem, 6vw, 4rem)), 96vw, 120rem)), calc(85vh * ${aspect}))`
+  return `(min-width: 769px) ${desktop}, ${mobile}`
+}

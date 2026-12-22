@@ -9,6 +9,7 @@ import YearLabel from '@/components/Home/YearLabel'
 import { listCardTitle, listCardYearLabel } from '@/lib/listCardYear'
 import {
   listImageOrientationClass,
+  listImageSizes,
   listImageStyleVars,
   resolveListAspectRatio,
 } from '@/lib/listImageSizing'
@@ -54,7 +55,7 @@ export default function ListCard({ artwork, accent, priority, isHeroSlot }: List
               slug={artwork.slug}
               src={imageUrl}
               alt={artwork.title}
-              sizes="(min-width: 769px) 100vw, 100vw"
+              sizes={listImageSizes(artwork)}
               priority={priority}
             />
           )}
